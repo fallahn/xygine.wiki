@@ -11,7 +11,7 @@ particular purpose, even those for which it was specifically written...
 States  
 Scene  
 Entities  
-Components  
+[Components](https://github.com/fallahn/xygine/wiki/Components)  
 Messages  
 Commands  
 
