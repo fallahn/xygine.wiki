@@ -8,7 +8,7 @@ xygine is released under the zlib license in the hope that it may be
 useful for other people - but offers no warranty that it is fit for any  
 particular purpose, even those for which it was specifically written...  
 
-[Getting Started](https://github.com/fallahn/xygine/wiki/Getting-Started)
+[Getting Started](https://github.com/fallahn/xygine/wiki/Getting-Started)  
 States  
 Scene  
 Entities  
