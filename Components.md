@@ -55,4 +55,4 @@ to derive its unique type ID. Messages can be sent from within a component by us
 
     sendMessage()
 
-function. FOr more details see [using messages]()
+function. For more details see [using messages]()
