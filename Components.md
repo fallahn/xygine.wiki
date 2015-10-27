@@ -35,14 +35,14 @@ parent entity. A reference to the entity is passed in, but be aware that the ent
 itself may not yet be in a ready state and possibly not behave in the way that is  
 expected.
 
-   destroy()
+    destroy()
 
 is optonally overridable if the custom component requires any cleanup code to be  
 executed before it is destroyed. If you override this you MUST call Component::destroy()  
 from within it to ensure components are properly destroyed.
 
-   localBounds()  
-   globalBounds()
+    localBounds()  
+    globalBounds()
 
 are optionally overridable, and are required for proper spacial calculation when a  
 parent entity is using the scene quad tree via a quad tree component. For more detail  
