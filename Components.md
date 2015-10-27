@@ -28,21 +28,21 @@ other components via Entity::getComponent()) or both.
 provides the component with access to the xygine message bus. All messages are passed  
 through every component, so that they may react to events.
 
-   onStart()
+    onStart()
 
 is optionally overridable, and is called when the component is first attached to its  
 parent entity. A reference to the entity is passed in, but be aware that the entity  
 itself may not yet be in a ready state and possibly not behave in the way that is  
 expected.
 
-  destroy()
+   destroy()
 
 is optonally overridable if the custom component requires any cleanup code to be  
 executed before it is destroyed. If you override this you MUST call Component::destroy()  
 from within it to ensure components are properly destroyed.
 
-  localBounds()
-  globalBounds()
+   localBounds()  
+   globalBounds()
 
 are optionally overridable, and are required for proper spacial calculation when a  
 parent entity is using the scene quad tree via a quad tree component. For more detail  
