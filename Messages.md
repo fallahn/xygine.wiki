@@ -27,6 +27,10 @@ event. This function returns a pointer to the message data which can then be fil
     auto msg = messageBus.post<MyEventData>(MyMessageId::SomeEvent);
     msg->myProperty = myValue;
 
+One exception to this is when sending messages from within a component, where the  
+message bus is not directly accessible. In these cases use `Component::sendMessage()`  
+which behaves in exactly the same way.  
+
 IMPORTANT. `MyEventData` should be a trivial struct, with no more than a few POD type  
 members. Trying to send a complicated object attached to a message is a sure fire way  
 to induce trouble. If you want to broadcast more complicated data, then attach a  
