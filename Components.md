@@ -30,21 +30,21 @@ through every component, so that they may react to events.
 
     onStart()
 
-is optionally overridable, and is called when the component is first attached to its  
+is optionally overridible, and is called when the component is first attached to its  
 parent entity. A reference to the entity is passed in, but be aware that the entity  
 itself may not yet be in a ready state and possibly not behave in the way that is  
 expected.
 
     destroy()
 
-is optionally overridable if the custom component requires any cleanup code to be  
+is optionally overridible if the custom component requires any cleanup code to be  
 executed before it is destroyed. If you override this you MUST call `Component::destroy()`  
 from within it to ensure components are properly destroyed.
 
     localBounds()  
     globalBounds()
 
-are optionally overridable, and are required for proper spacial calculation when a  
+are optionally overridible, and are required for proper spacial calculation when a  
 parent entity is using the scene quad tree via a quad tree component. For more details  
 see [Quad Tree]().
 
@@ -60,4 +60,4 @@ Messages can be sent from within a component by using the
 
     sendMessage()
 
-function. For more details see [using messages](https://github.com/fallahn/xygine/wiki/Messages).
+function. For more details see [messages](https://github.com/fallahn/xygine/wiki/Messages).
