@@ -1,18 +1,18 @@
 Components are used to define the behaviour of entities. Entities can  
-have multiple components attached to them, allowing a flexible method  
+have multiple components attached to them, providing a flexible method  
 of creating new behaviours or graphics. xygine includes a few stock  
 components, but the real power of an ECS system is expressed through  
 creating custom components.
 
-#####Custom Components
 
-Custom components can easily be created by inheriting from xy::Component  
+#####Custom Components
+Custom components can easily be created by inheriting from `xy::Component`  
 and implementing its pure virtual functions. 
     
     type()
 
-must return either xy::Component::Type::drawable or xy::Component::Type::script  
-(or possibly xy::Component::Type::physics, although this is not implemented by default)  
+must return either `xy::Component::Type::Drawable` or `xy::Component::Type::Script`  
+(or possibly `xy::Component::Type::Physics`, although this is not implemented by default)  
 to indicate the general use of the component. Returning a drawable type  
 allows xygine to add the component to the rendering list, whereas  
 script type components are used to define some kind of logic or behviour.  
@@ -21,7 +21,7 @@ script type components are used to define some kind of logic or behviour.
 
 is called once a frame passing in the component's parent entity. This allows the  
 component to either update its internal logic, update its parent's transform (or  
-other components via Entity::getComponent()) or both.
+other components via `Entity::getComponent()`) or both.
 
     handleMessage()
 
@@ -37,22 +37,27 @@ expected.
 
     destroy()
 
-is optonally overridable if the custom component requires any cleanup code to be  
-executed before it is destroyed. If you override this you MUST call Component::destroy()  
+is optionally overridable if the custom component requires any cleanup code to be  
+executed before it is destroyed. If you override this you MUST call `Component::destroy()`  
 from within it to ensure components are properly destroyed.
 
     localBounds()  
     globalBounds()
 
 are optionally overridable, and are required for proper spacial calculation when a  
-parent entity is using the scene quad tree via a quad tree component. For more detail  
+parent entity is using the scene quad tree via a quad tree component. For more details  
 see [Quad Tree]().
 
 When creating a new custom component the derived class must pass a reference to the  
 xygine message bus to the Component constructor, as well as a reference to the derived  
 class's this pointer. The latter is important because it allows the custom component  
-to derive its unique type ID. Messages can be sent from within a component by using the  
+to derive its unique type ID. 
+
+    MyComponent::MyComponent(xy::MessageBus& mb)
+        : Component(mb, this){}
+
+Messages can be sent from within a component by using the  
 
     sendMessage()
 
-function. For more details see [using messages]()
+function. For more details see [using messages](https://github.com/fallahn/xygine/wiki/Messages).
