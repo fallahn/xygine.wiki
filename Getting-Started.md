@@ -1,6 +1,3 @@
-Getting Started:
-----------------
-
 xygine compiles to a static library by default when using the included  
 CMake file. Linux / Mac maybe be able to compile a shared library (I  
 haven't tried it), but MSVC currently does not export any functions.  
