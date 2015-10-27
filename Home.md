@@ -13,7 +13,7 @@ States
 Scene  
 Entities  
 [Components](https://github.com/fallahn/xygine/wiki/Components)  
-Messages  
+[Messages](https://github.com/fallahn/xygine/wiki/Messages)  
 Commands  
 
 -----------------------------------------------------------------------
