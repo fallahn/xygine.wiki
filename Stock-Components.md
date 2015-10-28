@@ -1,0 +1,1 @@
+xygine includes a few useful stock components by default.
