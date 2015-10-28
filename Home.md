@@ -14,7 +14,7 @@ Scene
 Entities  
 [Components](https://github.com/fallahn/xygine/wiki/Components)  
 [Messages](https://github.com/fallahn/xygine/wiki/Messages)  
-Commands  
+[Commands](https://github.com/fallahn/xygine/wiki/Commands)  
 
 -----------------------------------------------------------------------
 
