@@ -1,63 +1,42 @@
-Components are used to define the behaviour of entities. Entities can  
-have multiple components attached to them, providing a flexible method  
-of creating new behaviours or graphics. xygine includes a few stock  
-components, but the real power of an ECS system is expressed through  
-creating custom components.
+Components are used to define the behaviour of entities. Entities can have multiple components attached to them, providing a flexible method of creating new behaviours or graphics. xygine includes a few stock components, but the real power of an ECS system is expressed through creating custom components.
 
 
 #####Custom Components
-Custom components can easily be created by inheriting from `xy::Component`  
-and implementing its pure virtual functions. 
+Custom components can easily be created by inheriting from `xy::Component` and implementing its pure virtual functions. 
     
     type()
 
-must return either `xy::Component::Type::Drawable` or `xy::Component::Type::Script`  
-(or possibly `xy::Component::Type::Physics`, although this is not implemented by default)  
-to indicate the general use of the component. Returning a drawable type  
-allows xygine to add the component to the rendering list, whereas  
-script type components are used to define some kind of logic or behviour.  
+must return either `xy::Component::Type::Drawable` or `xy::Component::Type::Script` (or possibly `xy::Component::Type::Physics`, although this is not implemented by default) to indicate the general use of the component. Returning a drawable type allows xygine to add the component to the rendering list, whereas  
+script type components are used to define some kind of logic or behviour. 
 
     entityUpdate()
 
-is called once a frame passing in the component's parent entity. This allows the  
-component to either update its internal logic, update its parent's transform (or  
-other components via `Entity::getComponent()`) or both.
+is called once a frame passing in the component's parent entity. This allows the component to either update its internal logic, update its parent's transform (or other components via `Entity::getComponent()`) or both.
 
     handleMessage()
 
-provides the component with access to the xygine message bus. All messages are passed  
-through every component, so that they may react to events.
+provides the component with access to the xygine message bus. All messages are passed through every component, so that they may react to events.
 
     onStart()
 
-is optionally overridible, and is called when the component is first attached to its  
-parent entity. A reference to the entity is passed in, but be aware that the entity  
-itself may not yet be in a ready state and possibly not behave in the way that is  
-expected.
+is optionally overridible, and is called when the component is first attached to its parent entity. A reference to the entity is passed in, but be aware that the entity itself may not yet be in a ready state and possibly not behave in the way that is expected.
 
     destroy()
 
-is optionally overridible if the custom component requires any cleanup code to be  
-executed before it is destroyed. If you override this you MUST call `Component::destroy()`  
-from within it to ensure components are properly destroyed.
+is optionally overridible if the custom component requires any cleanup code to be executed before it is destroyed. If you override this you MUST call `Component::destroy()` from within it to ensure components are properly destroyed.
 
     localBounds()  
     globalBounds()
 
-are optionally overridible, and are required for proper spacial calculation when a  
-parent entity is using the scene quad tree via a quad tree component. For more details  
-see [Quad Tree]().
+are optionally overridible, and are required for proper spacial calculation when a parent entity is using the scene quad tree via a quad tree component. For more details see [Quad Tree]().
 
-When creating a new custom component the derived class must pass a reference to the  
-xygine message bus to the Component constructor, as well as a reference to the derived  
-class's this pointer. The latter is important because it allows the custom component  
-to derive its unique type ID. 
+When creating a new custom component the derived class must pass a reference to the xygine message bus to the Component constructor, as well as a reference to the derived class's this pointer. The latter is important because it allows the custom component to derive its unique type ID. 
 
     MyComponent::MyComponent(xy::MessageBus& mb)
-        : Component(mb, this){}
+        : xy::Component(mb, this){}
 
 Messages can be sent from within a component by using the  
 
     sendMessage()
 
-function. For more details see [messages](https://github.com/fallahn/xygine/wiki/Messages).
+function. For more details on messaging see [messages](https://github.com/fallahn/xygine/wiki/Messages).
