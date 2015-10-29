@@ -6,7 +6,7 @@ A 2D Game Engine Framework built around SFML, xygine implements a scene graph al
 * [Getting Started](https://github.com/fallahn/xygine/wiki/Getting-Started)  
 * States  
 * Scene  
-* Entities  
+* [Entities](https://github.com/fallahn/xygine/wiki/Entities)  
 * [Components](https://github.com/fallahn/xygine/wiki/Components)  
 ⋅⋅* [Stock Components](https://github.com/fallahn/xygine/wiki/Stock-Components)  
 * [Messages](https://github.com/fallahn/xygine/wiki/Messages)  
