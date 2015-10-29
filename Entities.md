@@ -1,0 +1,25 @@
+Entities represent the bare essential for any game object. By themselves they contain nothing more than a transform. The transform of an entity can either be queried in world space - that is the absolute position, rotation and scale in the world - or relatively to its parent. Entities have a parent/child relationship; any entity can be a parent with one or more children, all of whom take on the transform of their parent, and, once inserted into the scene, have exactly one parent. Entities have their appearance and behaviour defined by attaching one or more [components](https://github.com/fallahn/xygine/wiki/Components). It is the components who decide how the entities are drawn, and how the motion of the entity is influenced. Entities can also receive [commands](https://github.com/fallahn/xygine/wiki/Commands), targeted by either their unique ID or an assigned command category. Before an entity can be drawn or may influence the scene in any way, they must be explicitly added to the scene graph.
+
+######Basic usage
+To create an empty entity you need to instantiate it via `unique_ptr`, for which there is an alias: `xy::Entity::Ptr`.
+
+    xy::Entity::Ptr myEntity = std::make_unique<xy::Entity>(messageBus);
+
+Note that this syntax requires a C++14 capable compiler (gcc 4.9 or higher, or any of the latest versions of clang or MSVC). `Entity` requires a reference to a valid `xy::MessageBus` passed to it on construction. Once you have an empty entity you can attach one or more components to it:
+
+    auto td = std::make_unique<xy::TextDrawable>(messageBus);
+    td->setString("my text");
+    td->setFont(myFont);
+    myEntity->addComponent<xy::TextDrawable>(td);
+
+before adding it to a scene.
+
+    scene.addEntity(myEntity, xy::Scene::Layer::UI);
+
+Note that, as components are also `unique_ptr`, once added to an entity the entity takes ownership and the component pointer is then invalid. Similarly once an entity is added to a scene the scene takes ownership of the entity and `myEntity` becomes invalid in the current scope. Entities can alternitively be added to another entity to become a child, before adding the parent entity to the scene:
+
+    xy::Entity::Ptr parent = std::make_unique<xy::Entity>(messageBus);
+    xy::Entity::Ptr child = std::make_unique<xy::Entity>(messageBus);
+    parent->addChild(child);
+    scene.addEntity(parent, xy::Scene::Layer::UI);
+
