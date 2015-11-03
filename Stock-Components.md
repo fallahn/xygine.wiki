@@ -15,5 +15,11 @@ A highly flexible particle system which can be attached to any entity for effect
 ######QuadTreeComponent
 Any entities with a `QuadTreeComponent` are added to the scene's quad tree for spatial partitioning, useful for collision queries and render culling. All components attached to an entity with a `QuadTreeComponent` require their `localBounds()` and `globalBounds()` functions to be defined, so that the global bounds of the entity can be properly calculated.
 
-######TextDrawable
-`TextDrawable` extends SFML's text class and allows text to be easily attached to nodes in the scene. All other text operations are identical to that of [SFML's](http://www.sfml-dev.org/documentation/2.3.2/classsf_1_1Text.php).
+######SfDrawableComponent
+A templated drawable component which allows easy wrapping of SFML drawables such as text, shapes or sprites. For example to attach a text object to an entity:
+
+    auto textComponent = std::make_unique<xy::SfDrawableComponent<sf::Text>>(messageBus);
+    auto& text = textComponent->getDrawable();
+    text.setFont(font);
+    text.setString("hello!");
+    entity->addComponent<xy::SfDrawableComponent<sf::Text>>(textComponent);
