@@ -7,7 +7,7 @@ This allows animated sprites to be attached to an entity. Full control is provid
 Control of animation triggers based on events is provided through a component which sits in the scene responding to custom messages and despatching [commands](https://github.com/fallahn/xygine/wiki/Commands) to other nodes to play specific animations.
 
 ######ParticleController
-Similar to the `AnimationController` the `ParticleController` component is designed to sit in the scene graph attached to an entity, responding to events in the scene and despatching [commands](https://github.com/fallahn/xygine/wiki/Commands) to other entities, firing their particle systems.
+Similar to the `AnimationController` the `ParticleController` component is designed to sit in the scene graph attached to an entity, responding to events in the scene and despatching [commands](https://github.com/fallahn/xygine/wiki/Commands) to other entities, firing their particle systems. Particle systems are defined via the `ParticleSystem::Definition` class which contains information about the properties of a particular particle system, such as emit rate or texture. Definitions can be manually configured in code, but also support loading json files, such as those output from utilities including the [particle system editor](https://github.com/fallahn/xygine/tree/master/ParticleEditor), written in .net, found in the xygine repository.
 
 ######ParticleSystem
 A highly flexible particle system which can be attached to any entity for effects such as explosions or trails. Particle systems can be controlled manually, or via events and commands despatched from the `ParticleController` component.
@@ -23,3 +23,6 @@ A templated drawable component which allows easy wrapping of SFML drawables such
     text.setFont(font);
     text.setString("hello!");
     entity->addComponent<xy::SfDrawableComponent<sf::Text>>(textComponent);
+
+#####RigidBodyComponent
+While it's entirely possible (and can actually give better results) to write physics and collision detection from scratch using custom components xygine also wraps the Box2D library and provides an interface via the component system. An instance of `xy::Physics::World` needs to be created, usually in the same scope as the scene, to provide collision detection and physics simulation. When this is so, adding a `RigidBodyComponent` to an entity allows its position and rotation to be updated by Box2D. `RigidBodyComponent`s require `CollisionShape` attachments to give them physical presence in the system. xygine provides Circle, Rectangle, Polygonal and Edge shape types for this purpose. As using the Box2D physics system is optional xygine automatically creates the Box2D objects as needed - if no `xy::Physics::World` instance exists then there is zero overhead as Box2D is never instantiated. The `RigidBodyComponent` and collision shape classes also take care of all unit conversions, so that when using any of the xygine physics components SFML coordinates can be used directly.
