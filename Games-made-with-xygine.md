@@ -13,7 +13,7 @@ A networked multiplayer clone of Defender, with up to four players online. Curre
 
 
 ######CRUSH
-Crush or be Crushed! A competitive local 2 player game where each player battles to crush all the opponents (and each other!), and fight to be the wearer of the Magic Hat!
+Crush or be Crushed! A competitive local 2 player game where each player battles to crush all the opponents (and each other!), and fight to be the wearer of the Magic Hat! Currently on hold, but is open source and includes a level editor written in C#
 [![Watch on YouTube](http://djfallen.com/images/crush.gif)](https://youtu.be/g574U0Zlyf8?t=28s)
 
 [Source](https://github.com/fallahn/crush)
