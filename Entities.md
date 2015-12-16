@@ -7,16 +7,16 @@ To create an empty entity you need to instantiate it via `unique_ptr`, for which
 
 Note that this syntax requires a C++14 capable compiler (gcc 4.9 or higher, or any of the latest versions of clang or MSVC), as `create()` is an alias for `std::make_unique`. `Entity` requires a reference to a valid `xy::MessageBus` passed to it on construction. Once you have an empty entity you can attach one or more components to it:
 
-    auto td = std::make_unique<xy::TextDrawable>(messageBus);
-    td->setString("my text");
-    td->setFont(myFont);
-    myEntity->addComponent<xy::TextDrawable>(td);
+    auto td = xy::SfDrawableComponent<sf::Text>::create(messageBus);
+    td->getDrawable().setString("my text");
+    td->getDrawable().setFont(myFont);
+    auto tdPtr = myEntity->addComponent<xy::SfDrawableComponent<sf::Text>>(td);
 
 before adding it to a scene.
 
     scene.addEntity(myEntity, xy::Scene::Layer::UI);
 
-Note that, as components are also `unique_ptr`, once added to an entity the entity takes ownership and the component pointer is then invalid. Similarly once an entity is added to a scene the scene takes ownership of the entity and `myEntity` becomes invalid in the current scope. Entities can alternitively be added to another entity to become a child, before adding the parent entity to the scene:
+Note that, as components are also `unique_ptr`, once added to an entity the entity takes ownership and the component pointer is then invalid. Similarly once an entity is added to a scene the scene takes ownership of the entity and `myEntity` becomes invalid in the current scope. This is why the `add` functions return a pointer to the newly added component or entity. Entities can alternitively be added to another entity to become a child, before adding the parent entity to the scene:
 
     xy::Entity::Ptr parent = xy::Entity::create(messageBus);
     xy::Entity::Ptr child = xy::Entity::create(messageBus);
