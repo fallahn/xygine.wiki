@@ -6,8 +6,7 @@ Custom components can easily be created by inheriting from `xy::Component` and i
     
     type()
 
-must return either `xy::Component::Type::Drawable` or `xy::Component::Type::Script` (or possibly `xy::Component::Type::Physics`, although this is not implemented by default) to indicate the general use of the component. Returning a drawable type allows xygine to add the component to the rendering list, whereas  
-script type components are used to define some kind of logic or behviour. 
+must return either `xy::Component::Type::Drawable` or `xy::Component::Type::Script` (or possibly `xy::Component::Type::Physics`, although this is currently reserved for components using Box2D) to indicate the general use of the component. Returning a drawable type allows xygine to add the component to the rendering list, whereas script type components are used to define some kind of logic or behviour. 
 
     entityUpdate()
 
