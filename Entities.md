@@ -3,9 +3,9 @@ Entities represent the bare essential for any game object. By themselves they co
 ######Basic usage
 To create an empty entity you need to instantiate it via `unique_ptr`, for which there is an alias: `xy::Entity::Ptr`.
 
-    xy::Entity::Ptr myEntity = std::make_unique<xy::Entity>(messageBus);
+    xy::Entity::Ptr myEntity = xy::Entity::create(messageBus);
 
-Note that this syntax requires a C++14 capable compiler (gcc 4.9 or higher, or any of the latest versions of clang or MSVC). `Entity` requires a reference to a valid `xy::MessageBus` passed to it on construction. Once you have an empty entity you can attach one or more components to it:
+Note that this syntax requires a C++14 capable compiler (gcc 4.9 or higher, or any of the latest versions of clang or MSVC), as `create()` is an alias for `std::make_unique`. `Entity` requires a reference to a valid `xy::MessageBus` passed to it on construction. Once you have an empty entity you can attach one or more components to it:
 
     auto td = std::make_unique<xy::TextDrawable>(messageBus);
     td->setString("my text");
@@ -18,8 +18,8 @@ before adding it to a scene.
 
 Note that, as components are also `unique_ptr`, once added to an entity the entity takes ownership and the component pointer is then invalid. Similarly once an entity is added to a scene the scene takes ownership of the entity and `myEntity` becomes invalid in the current scope. Entities can alternitively be added to another entity to become a child, before adding the parent entity to the scene:
 
-    xy::Entity::Ptr parent = std::make_unique<xy::Entity>(messageBus);
-    xy::Entity::Ptr child = std::make_unique<xy::Entity>(messageBus);
+    xy::Entity::Ptr parent = xy::Entity::create(messageBus);
+    xy::Entity::Ptr child = xy::Entity::create(messageBus);
     parent->addChild(child);
     scene.addEntity(parent, xy::Scene::Layer::UI);
 
