@@ -18,7 +18,7 @@ Any entities with a `QuadTreeComponent` are added to the scene's quad tree for s
 ######SfDrawableComponent
 A templated drawable component which allows easy wrapping of SFML drawables such as text, shapes or sprites. For example to attach a text object to an entity:
 
-    auto textComponent = std::make_unique<xy::SfDrawableComponent<sf::Text>>(messageBus);
+    auto textComponent = xy::SfDrawableComponent<sf::Text>::create(messageBus);
     auto& text = textComponent->getDrawable();
     text.setFont(font);
     text.setString("hello!");
