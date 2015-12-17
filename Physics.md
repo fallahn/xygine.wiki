@@ -10,8 +10,23 @@ The physics world class requires a valid message bus object on construction, whi
 Once the body is created it is ready to be configured. `RigidBody` objects on their own do not interact with the world, they require `CollisionShape` objects attached to them to define their shape, density and mass, and can optionally have `Joint` objects attached to them, to join them to other `RigidBody` components. Currently xygine offers:
 
 ######CollisionEdgeShape
-######CollisionRectangleShape
-######CollisionPolygonShape
-######CollisionCircleShape
+Created with a list of points relative to the body position `CollisionEdgeShape`s can be used to create a chain or loop of edges, which have double sided collision. Useful for outlining irregular shapes, such as terrain in a side scroller.
+  
 
-Collision shapes can be created on the stack, configured, then added to a `RigidBody` component. The shapes are copied into the component, so can be reconfigured and attached to multiple components. Letting the shape go out of scope will not affect any of the bodies to which they are attached. `RigidBody::addComponent<T>()` returns a pointer to the newly created collision shape attached to the component, so settings of a particular instance can be updated. Just be aware that once a body is destroyed as are any shapes attached to it, so pointers to these will become invalid. Using the messaging system is it possible to recieve destruction notifications and nullify pointers when necessary.
+
+######CollisionRectangleShape
+A box shape created with a width and a height, and placed at a position relative to the parent rigid body.
+  
+
+
+######CollisionPolygonShape
+Similar to edge shapes polygon shapes are created with a list of points, positioned relatively to the parent `RigidBody`. Polygon shapes *must* be convex, and are always closed-looped. They cannot be hollow. Complex concave shapes can be created by attaching multiple polygon shapes to a single body.
+  
+
+
+######CollisionCircleShape
+A simple circle shape with a radius property. Circles are positioned about their centre, and placed relatively to their parent body.
+  
+
+
+Collision shapes can be created on the stack, configured, then added to a `RigidBody` component. The shapes are copied into the component, so can be reconfigured and attached to multiple components. Letting the shape go out of scope will not affect any of the bodies to which they are attached. `RigidBody::addCollisionShape<T>()` returns a pointer to the newly created collision shape attached to the component, so settings of a particular instance can be updated. Just be aware that once a body is destroyed as are any shapes attached to it, so pointers to these will become invalid. Using the messaging system is it possible to recieve destruction notifications and nullify pointers when necessary. All shapes have friction, density and restitution (ie bounciness) properties, and can also be configured as sensors. Sensors have no effect on the physics simulation but still raise events when colliding.
