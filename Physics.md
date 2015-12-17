@@ -2,12 +2,14 @@ xygine provides the option to use Box2D for collision detection and physics simu
 
     renderTarget.draw(physicsWorld);
 
-The physics world class requires a valid message bus object on construction, which allows physics events to be broadcast via messages. These messages can then be interpreted by any part of xygine. (TODO expand on this when custom callback functions are implemented).
+The physics world class requires a valid message bus object on construction, which allows physics events to be broadcast via messages. These messages can then be interpreted by any part of xygine. (see Callbacks and Events, below).
     Once a physics world has been created entities may then have a `RigidBody` component attached to them. Each entity may only have one body attached, and once attached the transform of the entity can no longer be updated manually. Entity positions, therefore, should first be set if they need to be spawned in a particular location, before attaching the `RigidBody` component. The component will then be initialised at this position. `RigidBody` components can be any of the three types of components offered by Box2D - Static, Dynamic or Kinematic. As xygine relies entirely on Box2D for its default physics the [Box2D documentation](http://box2d.org/manual.pdf) can offer valuable insight to the design and use of xygine's physics system, and details the types of available rigid bodies. The `RigidBody` component can be created via the appropriate factory function:
 
     auto rigidBody = xy::Physics::RigidBody::create(messageBus, xy::Physics::RigidBody::Type::Dynamic);
 
-Once the body is created it is ready to be configured. `RigidBody` objects on their own do not interact with the world, they require `CollisionShape` objects attached to them to define their shape, density and mass, and can optionally have `Joint` objects attached to them, to join them to other `RigidBody` components. Currently xygine offers:
+Once the body is created it is ready to be configured. `RigidBody` objects on their own do not interact with the world, they require `CollisionShape` objects attached to them to define their shape, density and mass, and can optionally have `Joint` objects attached to them, to join them to other `RigidBody` components.
+
+####Collision Shapes
 
 ######CollisionEdgeShape
 Created with a list of points relative to the body position `CollisionEdgeShape`s can be used to create a chain or loop of edges, which have double sided collision. Useful for outlining irregular shapes, such as terrain in a side scroller.
@@ -29,4 +31,27 @@ A simple circle shape with a radius property. Circles are positioned about their
   
 
 
-Collision shapes can be created on the stack, configured, then added to a `RigidBody` component. The shapes are copied into the component, so can be reconfigured and attached to multiple components. Letting the shape go out of scope will not affect any of the bodies to which they are attached. `RigidBody::addCollisionShape<T>()` returns a pointer to the newly created collision shape attached to the component, so settings of a particular instance can be updated. Just be aware that once a body is destroyed as are any shapes attached to it, so pointers to these will become invalid. Using the messaging system is it possible to recieve destruction notifications and nullify pointers when necessary. All shapes have friction, density and restitution (ie bounciness) properties, and can also be configured as sensors. Sensors have no effect on the physics simulation but still raise events when colliding. Collision types can be filtered using the Box2D filter masks. These are explained in the [Box2D manual](http://box2d.org/manual.pdf).
+Collision shapes can be created on the stack, configured, then added to a `RigidBody` component. The shapes are copied into the component, so can be reconfigured and attached to multiple components. Letting the shape go out of scope will not affect any of the bodies to which they are attached. `RigidBody::addCollisionShape<T>()` returns a pointer to the newly created collision shape attached to the component, so settings of a particular instance can be updated. Just be aware that once a body is destroyed so are any shapes attached to it, and pointers to these will become invalid. Using the messaging system is it possible to recieve destruction notifications and nullify pointers when necessary. All shapes have friction, density and restitution (ie bounciness) properties, and can also be configured as sensors. Sensors have no effect on the physics simulation but still raise events when colliding. Collision types can be filtered using the Box2D filter masks. These are explained in the [Box2D manual](http://box2d.org/manual.pdf).
+
+
+####Joints
+######Distance
+######Friction
+######Hinge
+######Slider
+######Wheel
+
+
+####Callbacks and Events
+The physics world monitors collisions and destruction of `Joints` and `CollisionShapes` throughout the simulation. xygine automatically raises events via the message bus in the form of `Message::PhysicsEvents` which can then be handled elswhere in your application. For example when a `Joint` or `CollisionShape` is destroyed the appropriate message is sent out containing a pointer to the object about to be destroyed. This can be used to nullify any pointers you may have retained when the `RigidBody` attached to the `Joint` or `CollisionShape` is destroyed (and therefore destroying all its attachments). Message bus events happen outside the physics update loop so acting on these events will not affect the immediate timing of the simulation. This, however, means the event messages are delayed by a single frame, which may be unacceptable in some cases. If you require a callback executed immediately upon a collision, custom functions can be supplied to be performed as soon as the collision or destruction event occurs. This is done with one of the callback aliases which can be used to supply either an existing function or a lambda expression.
+
+    JointDestroyedCallback callback = [](xy::Physics::Joint& joint)
+    {
+        //do stuff with joint
+    };
+    physicsWorld.addCallback(callback);
+
+Whenever a callback is invoked the `Joint`, `CollisionShape` or `Contact` involved is passed in as a parameter, so that it can be used within the function. Callback functions are executed during the physics update and therefore some care should be taken that they are not too onerous on the CPU.
+
+####Contacts
+Contacts are event structures which are created by collisions. These contacts contain data about which CollisionShapes are colliding, as well as providing access to their parent bodies and entities.
