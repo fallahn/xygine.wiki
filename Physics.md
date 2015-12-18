@@ -40,7 +40,9 @@ Collision shapes can be created on the stack, configured, then added to a `Rigid
 ######Hinge
 ######Slider
 ######Wheel
-
+######Rope
+######Weld
+######Motor
 
 ####Callbacks and Events
 The physics world monitors collisions and destruction of `Joints` and `CollisionShapes` throughout the simulation. xygine automatically raises events via the message bus in the form of `Message::PhysicsEvents` which can then be handled elswhere in your application. For example when a `Joint` or `CollisionShape` is destroyed the appropriate message is sent out containing a pointer to the object about to be destroyed. This can be used to nullify any pointers you may have retained when the `RigidBody` attached to the `Joint` or `CollisionShape` is destroyed (and therefore destroying all its attachments). Message bus events happen outside the physics update loop so acting on these events will not affect the immediate timing of the simulation. This, however, means the event messages are delayed by a single frame, which may be unacceptable in some cases. If you require a callback executed immediately upon a collision, custom functions can be supplied to be performed as soon as the collision or destruction event occurs. This is done with one of the callback aliases which can be used to supply either an existing function or a lambda expression.
