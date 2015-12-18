@@ -36,16 +36,47 @@ Collision shapes can be created on the stack, configured, then added to a `Rigid
 
 ####Joints
 ######Distance
+Maintains a fixed distance between the to bodies to which it is attached  
+
 ######Friction
+Particularly useful for top-down style games where no gravity is use, friction joints apply translational and rotational friction to bodies to which they are attached.  
+
 ######Hinge
+Allows two attached bodies to rotate around a fixed point.  
+
 ######Slider
+Bodies attached to a slider can be moved back and forth along a single specified axis. The axis may have limits defined, or be free to move indefinitely.  
+
 ######Wheel
+Attaches a second body to the first at a given point, around which is rotates like a wheel. Also provides suspension like behaviour, which can be disabled if necessary.  
+
 ######Rope
+Limits the maximum distance between two bodies. Useful for preventing flexing when joining Edge shapes together.  
+
 ######Weld
+Attempts to fix and hold two bodies together at a single point.  
+
 ######Motor
+Translates and/or rotates two attached bodies to a given distance along an axis, or rotation.  
+
+`Joints` are created similarly to `CollisionShapes`. They can be stack allocated and preconfigured, needing at least once `RigidBody` on construction. `Joints` are then attached to a second body using `RigidBody::addJoint()`. This function clones the `Joint` object so it may be reused, and returns a pointer to the newly created joint. Not all properties of this joint may be initialised immediately, depending on whether or not the `RigidBody` component is already attached to its parent entity. Care should be taken when storing these pointers as `Joints` which are destroyed may leave them dangling. When a `Joint` is destroyed an event is broadcast over the message bus, so it is suggested that these are handled to nullify any remaining pointers. Joints are usually constructed with one or two anchor points in world space coordinates, describing where abouts on the bodies they should attach.
+
+    //create a joint which will attach myBody to another
+    xy::Physics::HingeJoint joint(myBody, {100.f, 100.f}, {500.f, 100.f});
+    joint.setLimits(90.f, 270.f);
+    jointLimitEnabled(true);
+    //get a pointer to the created joint with myOtherBody and enable its motor
+    auto pJoint = myOtherBody.addJoint(joint);
+    pJoint->setMotorSpeed(300.f);
+    pJoint->motorEnabled(true);
+    //use original joint to attach myBody to myThirdBody
+    myThirdBody.addJoint(joint); //this motor is not enabled
+
+    //-----------//
+    //TODO if message received with value pJoint then set pJoint to nullptr
 
 ####Callbacks and Events
-The physics world monitors collisions and destruction of `Joints` and `CollisionShapes` throughout the simulation. xygine automatically raises events via the message bus in the form of `Message::PhysicsEvents` which can then be handled elswhere in your application. For example when a `Joint` or `CollisionShape` is destroyed the appropriate message is sent out containing a pointer to the object about to be destroyed. This can be used to nullify any pointers you may have retained when the `RigidBody` attached to the `Joint` or `CollisionShape` is destroyed (and therefore destroying all its attachments). Message bus events happen outside the physics update loop so acting on these events will not affect the immediate timing of the simulation. This, however, means the event messages are delayed by a single frame, which may be unacceptable in some cases. If you require a callback executed immediately upon a collision, custom functions can be supplied to be performed as soon as the collision or destruction event occurs. This is done with one of the callback aliases which can be used to supply either an existing function or a lambda expression.
+The physics world monitors collisions and destruction of `Joints` and `CollisionShapes` throughout the simulation. xygine automatically raises events via the message bus in the form of `Message::PhysicsEvents` which can then be handled elswhere in your application. For example when a `Joint` or `CollisionShape` is destroyed the appropriate message is sent out containing a pointer to the object about to be destroyed. This can be used to nullify any pointers you may have retained when the `RigidBody` attached to the `Joint` or `CollisionShape` is destroyed (and therefore destroying all its attachments). Message bus events happen outside the physics update loop so acting on these events will not affect the immediate timing of the simulation. This, however, means the event messages are delayed by a single frame, which may be unacceptable in some cases. If you require a callback executed immediately upon a collision or destruction, custom functions can be supplied to be performed as soon as the collision or destruction event occurs. This is done with one of the callback aliases which can be used to supply either an existing function or a lambda expression.
 
     JointDestroyedCallback callback = [](xy::Physics::Joint& joint)
     {
@@ -56,4 +87,4 @@ The physics world monitors collisions and destruction of `Joints` and `Collision
 Whenever a callback is invoked the `Joint`, `CollisionShape` or `Contact` involved is passed in as a parameter, so that it can be used within the function. Callback functions are executed during the physics update and therefore some care should be taken that they are not too onerous on the CPU.
 
 ####Contacts
-Contacts are event structures which are created by collisions. These contacts contain data about which CollisionShapes are colliding, as well as providing access to their parent bodies and entities.
+Contacts are event structures which are created by collisions. These contacts contain data about which `CollisionShape`s are colliding, as well as properties such as friction or restitution. Contact Begin, End, PreSolve and PostSolve events may all have callbacks supplied to them, int which the Contact of the current collision is available. It is possible to modify some of the Contact properties during PreSolve events, but it is not recommended during other events. The Box2D [manual](http://box2d.org/manual.pdf) explains this in more detail.
