@@ -24,7 +24,7 @@ The scene class inherits `sf::Drawable`, and so can draw the entire graph in one
     renderTarget.draw(scene);
 
 ######Setting the view
-The scene manages its view via a `CameraComponent`. By default the scene uses its own internal camera, fixed so that the world coordinates 0,0 are positioned in the top left corner, and 1920,1080 in the bottom right. This means that the scene can be drawn right away without setting up any special cameras. The scene's active camera can be set by providing a pointer to a `CameraComponent` attached to an entity in the scene using `Scene::setActiveCamera()`. `CameraComponents` assume the transform (translation and rotation) of their parent entities making it easy for the view to follow players or other in-game objects. See cameras for more details on their properties and uses. Being able to set the active camera is useful when drawing split screen views, for example:
+The scene manages its view via a `Camera` component. By default the scene uses its own internal camera, fixed so that the world coordinates 0,0 are positioned in the top left corner, and 1920,1080 in the bottom right. This means that the scene can be drawn right away without setting up any special cameras. The scene's active camera can be set by providing a pointer to a `Camera` component attached to an entity in the scene using `Scene::setActiveCamera()`. `Camera` components assume the transform (translation and rotation) of their parent entities making it easy for the view to follow players or other in-game objects. See the [camera](https://github.com/fallahn/xygine/wiki/Camera) page for more details on their properties and uses. Being able to set the active camera is useful when drawing split screen views, for example:
 
     scene.setActiveCamera(playerOne->getCamera());
     renderWindow.draw(scene);
@@ -47,14 +47,16 @@ When rendering with the scene full screen post process effects can easily be app
 
 Using multiple cameras is a little more complicated, however. Because the scene needs to be rendered multiple times for each camera it is necessary to avoid repeating the post process for each pass. Instead of adding post effects to the scene's render queue, post process objects can easily be used on their own via their `apply()` function, which takes `sf::RenderTexture` as an input and `sf::RenderTarget` (either another texture or the render window itself) as an output. A multiple camera scenario might then look like:
 
+    renderTexture.clear();
     scene.setActiveCamera(playerOne->getCamera());
     renderTexture.draw(scene);
     scene.setActiveCamera(playerTwo->getCamera());
     renderTexture.draw(scene);
+    renderTexture.display();
 
     postBloomEffect.apply(renderTexture, renderWindow);
 
-Again, post process effects can be chained using a pair of `sf::RenderTextures` to 'ping pong' the output, before finally drawing to the renderWindow.
+Again, post process effects can be chained using a pair of `sf::RenderTexture`s to 'ping pong' the output, before finally drawing to the renderWindow.
 
     postEffectA.apply(renderTextureA, renderTextureB);
     postEffectB.apply(renderTextureB, renderTextureA);
