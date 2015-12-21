@@ -21,5 +21,7 @@ Note that, as components are also `unique_ptr`, once added to an entity the enti
     xy::Entity::Ptr parent = xy::Entity::create(messageBus);
     xy::Entity::Ptr child = xy::Entity::create(messageBus);
     parent->addChild(child);
-    scene.addEntity(parent, xy::Scene::Layer::UI);
+    xy::Entity* myEnt = scene.addEntity(parent, xy::Scene::Layer::UI);
+
+    myEnt->setWorldPosition({200.f, 300.f});
 
