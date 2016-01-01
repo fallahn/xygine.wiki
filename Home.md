@@ -18,7 +18,7 @@ A 2D Game Engine Framework built around SFML, xygine implements a scene graph al
 
 -----------------------------------------------------------------------
 
-Matt Marchant 2014 - 2015  
+Matt Marchant 2014 - 2016  
 http://trederia.blogspot.com  
 
 xygine - Zlib license.  
