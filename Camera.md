@@ -1,7 +1,7 @@
 By default the scene class uses a static view to render the scene. The camera component allows you to control the view via an entity in the scene graph. For example if you want the view to follow a player attach a camera component to either the player entity, or one of its children. When attaching the camera make sure you save the pointer returned by the `addComponent()` function, and set the scene's active camera with it.
 
-    xy::Camera::Ptr camera = xy::Camera::Create(messageBus, view);
-    xy::Camera* camPtr = entity->addComponent<xy::Camera>(camera);
+    xy::Camera::Ptr camera = xy::Component::create<xy::Camera>(messageBus, view);
+    xy::Camera* camPtr = entity->addComponent(camera);
     scene.setActiveCamera(camPtr);
 
 Cameras are created with an instance of the active message bus (as are all components) and a reference view of the scene. The reference view sets the initial [size and viewport](http://www.sfml-dev.org/documentation/2.3.2/classsf_1_1View.php#a9e08d471ce21aa0e69ce55ff9de66d29) of the camera's view. The position and rotation are ignored, as they will be applied from the parent entity's transform. The initial view is usually best set to the default view of the current state's context, when using the `StateStack`, as it is initialised to properly match the current resolution and aspect ratio of the window. The view can be reset at any time using `setView()`. To return to using the scene's default camera set the active camera to `nullptr`. This is done automatically by xygine when camera components are destroyed while active.  
@@ -22,7 +22,7 @@ You can set the zoom of the camera as a ratio of the reference view supplied whe
 
     void setViewport(const sf::FloatRect&);
 
-Setting the viewport defines how much of the screen is covered by the camera. This is explained in the [SFML documentation](http://www.sfml-dev.org/documentation/2.3.2/classsf_1_1View.php#a8eaec46b7d332fe834f016d0187d4b4a). The viewport property is useful for rendering [split screen](https://github.com/fallahn/xygine/wiki/Scene#setting-the-view) games or multiple views at once.  
+Setting the viewport defines how much of the screen is covered by the camera. This is explained in the [SFML documentation](http://www.sfml-dev.org/documentation/2.3.2/classsf_1_1View.php#a8eaec46b7d332fe834f016d0187d4b4a). The viewport property is useful for rendering [split screen](https://github.com/fallahn/xygine/wiki/Scene#setting-the-view) games or multiple views at once. If using `PostProcess` effects which do not require letterboxing then setting the viewport to 0,0,1,1 will repair any double letterboxing (appearing as squashed images) which may occur.  
 
     void setClearColour(const sf::color&)
 
