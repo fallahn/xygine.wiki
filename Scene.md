@@ -36,11 +36,11 @@ This assumes the view of each camera is already set up to cover the appropriate 
 ######Post Processing
 When rendering with the scene full screen post process effects can easily be applied by creating an effect which inherits `xy::PostProcess`. xygine comes with two example post process effects, [Bloom](https://github.com/fallahn/xygine/blob/master/xygine/src/PostBloom.cpp) and [Chromatic abberation](https://github.com/fallahn/xygine/blob/master/xygine/src/PostChromeAb.cpp). When using a single camera, such as the default view or an in-scene camera, post process effects can be added to the scene's render queue in the order in which they should be applied:
 
-    xy::PostProcess::Ptr pp = xy::PostBloom::create();
+    xy::PostProcess::Ptr pp = xy::PostProcess::create<xy::PostBloom>();
     scene.addPostProcess(pp);
-    pp = xy::PostChromeAb::create();
+    pp = xy::PostProcess::create<xy::PostChromeAb>();
     scene.addPostProcess(pp);
-    pp = xy::PostMyEffect::create();
+    pp = xy::PostProcess::create<MyEffect>();
     scene.addPostProcess(pp);
 
 ...and so on. The post processes are `unique_ptr`s, of which the scene object takes ownership. This invalidates `pp` as soon as it is added, allowing it to be reassigned a new effect. Effects in the render queue are then automatically applied every time the scene is drawn.  
