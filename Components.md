@@ -6,19 +6,19 @@ Custom components can easily be created by inheriting from `xy::Component` and i
     
     Component::Type type() const;
 
-must return either `xy::Component::Type::Drawable` or `xy::Component::Type::Script` (or possibly `xy::Component::Type::Physics`, although this is currently reserved for components using Box2D) to indicate the general use of the component. Returning a drawable type allows xygine to add the component to the rendering list, whereas script type components are used to define some kind of logic or behviour. 
+must return either `xy::Component::Type::Drawable` or `xy::Component::Type::Script` (or possibly `xy::Component::Type::Physics`, although this is currently reserved for components using Box2D) to indicate the general use of the component. Returning a drawable type allows xygine to add the component to the rendering list, whereas script type components are used to define some kind of logic or behaviour. 
 
     void entityUpdate(Entity& entity, float dt);
 
 is called once a frame passing in the component's parent entity and current frame time. This allows the component to either update its internal logic, update its parent's transform (or other components via `Entity::getComponent<T>()`) or both.
 
-    void handleMessage(const Message& msg);
-
-provides the component with access to the xygine message bus. All messages are passed through every component, so that they may react to events.
-
     void onStart(Entity& entity)
 
 is optionally overridible, and is called when the component is first attached to its parent entity. A reference to the entity is passed in, but be aware that the entity itself may not yet be in a ready state and possibly not behave in the way that is expected.
+
+    void onDelayedStart(Entity& entity);
+
+Similarly to `onStart()` this function is optionally overridible. It's is called later than `onStart()` but offers better assurance that the parent entity is in a ready state.
 
     void destroy();
 
@@ -34,8 +34,20 @@ When creating a new custom component the derived class must pass a reference to 
     MyComponent::MyComponent(xy::MessageBus& mb)
         : xy::Component(mb, this){}
 
-Messages can be sent from within a component by using the  
+System messages are passed to every component, and can be handled by providing custom callbacks using the `Component::MessageHandler` struct. Callbacks can be created in the constructor of custom components so that all instances of that component carry the callback, and can also be added externally so that any one particular component may have its own message handler.
 
-    Message* sendMessage<T>(Message::Id);
+    xy::Component::MessageHandler handler;
+    handler.id = xy::Message::Type::PhysicsMessage;
+    handler.action = [](xy::Component* c, xy::Message& msg)
+    {
+        auto& msgData = msg.getData<xy::PhysicsEvent>();
+        auto component = dynamic_cast<MyComponent*>(c);
+        //do stuff to component with msgData
+    };
+    myComponent->addMessageHandler(handler);
+
+Messages can also be sent from within a component by using the  
+
+    xy::Message* sendMessage<T>(Message::Id);
 
 function. For more details on messaging see [messages](https://github.com/fallahn/xygine/wiki/Messages).
