@@ -3,6 +3,7 @@ xygine
 
 A 2D Game Engine Framework built around SFML, xygine implements a scene graph along with an Entity Component System. I use this as the starting point for new projects, as it evolves slowly over time. The source for xygine is released under the zlib license in the hope that it may be useful for other people - but offers no warranty that it is fit for any particular purpose, even those for which it was specifically written...  
 
+* [Building xygine](https://github.com/fallahn/xygine/wiki/Building)
 * [Getting Started](https://github.com/fallahn/xygine/wiki/Getting-Started)  
 * States  
 * [Scene](https://github.com/fallahn/xygine/wiki/Scene)  
