@@ -27,7 +27,7 @@ is optionally overridible if the custom component requires any cleanup code to b
     sf::FloatRect localBounds();  
     sf::FloatRect globalBounds();
 
-are optionally overridible, and are required for proper spacial calculation when a parent entity is using the scene quad tree via a quad tree component. For more details see [Quad Tree]().
+are optionally overridible for objects which contribute to the parent `Entity`s spatial volume, such as custom collision components that share an entity with a `QuadTree` component (see [Quad Tree]()). These should also be implemented for any drawable components, as they are required for render culling. If a custom drawable is not being rendered correctly check that localBounds returns the drawable's AABB in local coordinates, and that globalBounds returns localBounds, usually transformed by the component's transform (assuming it also inherits `sf::Transformable`). Local and global AABBs can be visualised by enabling `drawDebug()` in the `Scene` class.
 
 When creating a new custom component the derived class must pass a reference to the xygine message bus to the `Component` constructor, as well as a reference to the derived class's `this` pointer. The latter is important because it allows the custom component to derive its unique type ID. 
 
