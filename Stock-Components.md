@@ -12,6 +12,9 @@ The audio listener represents the point in the world from which all audio source
 ######AudioSource
 An audio source component is used to play back audio clips. Audio clips can either be 'cached' or 'streaming'. Large files such as music should be set to stream while smaller files such as sound effects can be cached. When a mono sound file is loaded in to an audio source attaching the `AudioSource` component to an entity will then pan and fade the audio clip based on the entity's transform relative to the active audio listener. Multiple `AudioSource` components can be attached to an entity, and each audio source component may have a custom message handler applied. This allows easy reaction to message events, such as playing a collision sound when a physics message is received. See [message handlers](https://github.com/fallahn/xygine/wiki/Components#message-handlers) for more detail.
 
+######CameraComponent
+Cameras can be attached to any entity in the scene so that they may take on their position and rotation in the world. To use a camera first create a camera component and attach it to an entity, before making it the scene's active camera. See [Scene](https://github.com/fallahn/xygine/wiki/Scene) and [Camera](https://github.com/fallahn/xygine/wiki/Camera) for more details.
+
 ######ParticleController
 Similar to the `AnimationController` the `ParticleController` component is designed to sit in the scene graph attached to an entity, responding to events in the scene by firing particle systems which wouldn't normally be attached to any one single entity, such as explosions. Particle systems are defined via the `ParticleSystem::Definition` class which contains information about the properties of a particular particle system, such as emit rate or texture. Definitions can be manually configured in code, but also support loading json files, such as those output from utilities including the [particle system editor](https://github.com/fallahn/xygine/tree/master/ParticleEditor), written in .net, found in the xygine repository. The `ParticleController` efficiently recycles existing systems for improved performance.
 
@@ -20,6 +23,9 @@ A highly flexible particle system which can be attached to any entity for effect
 
 ######QuadTreeComponent
 Any entities with a `QuadTreeComponent` are added to the scene's quad tree for spatial partitioning, useful for collision queries and render culling. All components attached to an entity with a `QuadTreeComponent` require their `localBounds()` and `globalBounds()` functions to be defined, so that the global bounds of the entity can be properly calculated.
+
+######RigidBodyComponent
+While it's entirely possible (and can actually give better results) to write physics and collision detection from scratch using custom components, xygine also wraps the Box2D library and provides an interface via the component system. Adding a `RigidBodyComponent` to an entity allows its position and rotation to be updated by Box2D. Using the Box2D physics system is optional and xygine automatically creates the Box2D objects as needed - if no `xy::Physics::World` instance exists then there is zero overhead as Box2D is never invoked. The physics components also take care of all unit conversions, so that SFML coordinates can be used directly without worrying about the Box2D coordinate system. For more details see the [Physics](https://github.com/fallahn/xygine/wiki/Physics) page.
 
 ######SfDrawableComponent
 A templated drawable component which allows easy wrapping of SFML drawables such as text, shapes or sprites. For example to attach a text object to an entity:
@@ -31,9 +37,3 @@ A templated drawable component which allows easy wrapping of SFML drawables such
     entity->addComponent<xy::SfDrawableComponent<sf::Text>>(textComponent);
 
 When writing custom drawables, however, it is recommended to inherit directly from `Component`.
-
-######RigidBodyComponent
-While it's entirely possible (and can actually give better results) to write physics and collision detection from scratch using custom components, xygine also wraps the Box2D library and provides an interface via the component system. Adding a `RigidBodyComponent` to an entity allows its position and rotation to be updated by Box2D. Using the Box2D physics system is optional and xygine automatically creates the Box2D objects as needed - if no `xy::Physics::World` instance exists then there is zero overhead as Box2D is never invoked. The physics components also take care of all unit conversions, so that SFML coordinates can be used directly without worrying about the Box2D coordinate system. For more details see the [Physics](https://github.com/fallahn/xygine/wiki/Physics) page.
-
-######CameraComponent
-Cameras can be attached to any entity in the scene so that they may take on their position and rotation in the world. To use a camera first create a camera component and attach it to an entity, before making it the scene's active camera. See [Scene](https://github.com/fallahn/xygine/wiki/Scene) and [Camera](https://github.com/fallahn/xygine/wiki/Camera) for more details.
