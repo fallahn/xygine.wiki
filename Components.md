@@ -34,6 +34,8 @@ When creating a new custom component the derived class must pass a reference to 
     MyComponent::MyComponent(xy::MessageBus& mb)
         : xy::Component(mb, this){}
 
+
+######Message Handlers
 System messages are passed to every component, and can be handled by providing custom callbacks using the `Component::MessageHandler` struct. Callbacks can be created in the constructor of custom components so that all instances of that component carry the callback, and can also be added externally so that any one particular component may have its own message handler.
 
     xy::Component::MessageHandler handler;
