@@ -34,6 +34,6 @@ A templated drawable component which allows easy wrapping of SFML drawables such
     auto& text = textComponent->getDrawable();
     text.setFont(font);
     text.setString("hello!");
-    entity->addComponent<xy::SfDrawableComponent<sf::Text>>(textComponent);
+    entity->addComponent(textComponent);
 
 When writing custom drawables, however, it is recommended to inherit directly from `Component`.
