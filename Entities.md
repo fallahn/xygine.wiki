@@ -10,7 +10,7 @@ Note that this syntax requires a C++14 capable compiler (gcc 4.9 or higher, or a
     auto td = xy::SfDrawableComponent<sf::Text>::create(messageBus);
     td->getDrawable().setString("my text");
     td->getDrawable().setFont(myFont);
-    auto tdPtr = myEntity->addComponent<xy::SfDrawableComponent<sf::Text>>(td);
+    auto tdPtr = myEntity->addComponent(td);
 
 before adding it to a scene.
 
