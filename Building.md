@@ -9,7 +9,9 @@ Compiler with at least partial C++14 support, notibly for `std::make_unique`. Vi
 
 ####Building
 ######Windows
-The easiest route on Windows is to use the included Visual Studio 2015 solution, which also includes all the necessary libraries. Alternatively you can use cmake to generate make files for gcc. On windows xygine does not export any functions so you cannot create a dynamic library, and therefore must build it statically.
+The easiest route on Windows is to use the included Visual Studio 2015 solution, which also includes all the necessary libraries. Alternatively you can use cmake to generate make files for gcc. To switch between static and shared builds in Visual Studio use the 'Configuration Manager' to chose the build type.  
+
+![](http://djfallen.com/images/xy/config_manager.png)
 
 ######Linux
 The included cmake file is designed primarily for use on linux systems. Once you have the dependencies installed run the included cmake file in the xygine directory
