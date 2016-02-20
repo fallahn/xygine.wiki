@@ -3,7 +3,7 @@ Once you have compiled the library with the compiler of your choice, simply link
 To use the library create a new class which inherits `xy::App` and implement the virtual functions:
 
     void handleEvent(const sf::Event&);
-    void handleMessage(const Message&);
+    void handleMessage(const xy::Message&);
 
     void registerStates();
     void updateApp(float dt);
