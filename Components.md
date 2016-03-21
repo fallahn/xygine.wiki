@@ -40,7 +40,7 @@ System messages are passed to every component, and can be handled by providing c
 
     xy::Component::MessageHandler handler;
     handler.id = xy::Message::Type::PhysicsMessage;
-    handler.action = [](xy::Component* c, xy::Message& msg)
+    handler.action = [](xy::Component* c, const xy::Message& msg)
     {
         auto& msgData = msg.getData<xy::PhysicsEvent>();
         auto component = dynamic_cast<MyComponent*>(c);
