@@ -17,6 +17,7 @@ A 2D Game Engine Framework built around SFML, xygine implements a scene graph al
     * [CameraComponent](https://github.com/fallahn/xygine/wiki/Stock-Components#cameracomponent)
     * [ParticleController](https://github.com/fallahn/xygine/wiki/Stock-Components#particlecontroller)
     * [ParticleSystem](https://github.com/fallahn/xygine/wiki/Stock-Components#particlesystem)
+    * [PointLight](https://github.com/fallahn/xygine/wiki/Stock-Components#pointlight)
     * [QuadTreeComponent](https://github.com/fallahn/xygine/wiki/Stock-Components#quadtreecomponent)
     * [RigidBody](https://github.com/fallahn/xygine/wiki/Stock-Components#rigidbodycomponent)
     * [SFDrawableComponent](https://github.com/fallahn/xygine/wiki/Stock-Components#sfdrawablecomponent)
