@@ -21,6 +21,9 @@ Similar to the `AnimationController` the `ParticleController` component is desig
 ######ParticleSystem
 A highly flexible particle system which can be attached to any entity for effects such as explosions or trails. Particle systems can be controlled manually, or via events and commands despatched to the scene. Particle systems can be loaded from files defining their properties, or manually configured in code.
 
+######PointLight
+Point light components contain lighting information such as colour, intensity and falloff. Point lights adopt their parent entity's transform so can easily be made to move around the scene. As lights only represent the light data a lighting system must be used to render their effect. xygine includes a set of forward rendering shaders supporting point lighting with up to 8 active lights and optional normal mapping, but point light components are flexible enough to use with any custom lighting process. For example the `xy::MultiRenderTexture` class can be used to set up a deferred rendering system. Entities with a point light component are automatically spatially partitioned when added to a scene, so a set of visible lights can be quickly retreived from a given area using `Scene::getVisibleLights()`.
+
 ######QuadTreeComponent
 Any entities with a `QuadTreeComponent` are added to the scene's quad tree for spatial partitioning, useful for collision queries and render culling. All components attached to an entity with a `QuadTreeComponent` require their `localBounds()` and `globalBounds()` functions to be defined, so that the global bounds of the entity can be properly calculated.
 
