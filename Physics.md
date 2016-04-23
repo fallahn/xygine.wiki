@@ -54,7 +54,7 @@ Collision shapes can be created on the stack, configured, then added to a `Rigid
 
 ####Joints
 ######Distance
-Maintains a fixed distance between the to bodies to which it is attached  
+Maintains a fixed distance between the two bodies to which it is attached  
 
 ######Friction
 Particularly useful for top-down style games where no gravity is use, friction joints apply translational and rotational friction to bodies to which they are attached.  
