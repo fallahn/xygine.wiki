@@ -34,7 +34,7 @@ The scene manages its view via a `Camera` component. By default the scene uses i
 This assumes the view of each camera is already set up to cover the appropriate sections of the render target.   
 
 ######Post Processing
-When rendering with the scene full screen post process effects can easily be applied by creating an effect which inherits `xy::PostProcess`. xygine comes with two example post process effects, [Bloom](https://github.com/fallahn/xygine/blob/master/xygine/src/PostBloom.cpp) and [Chromatic abberation](https://github.com/fallahn/xygine/blob/master/xygine/src/PostChromeAb.cpp). When using a single camera, such as the default view or an in-scene camera, post process effects can be added to the scene's render queue in the order in which they should be applied:
+When rendering with the scene full screen post process effects can easily be applied by creating an effect which inherits `xy::PostProcess`. xygine comes with some example post process effects including [Bloom](https://github.com/fallahn/xygine/blob/master/xygine/src/PostBloom.cpp) and [Chromatic abberation](https://github.com/fallahn/xygine/blob/master/xygine/src/PostChromeAb.cpp). When using a single camera, such as the default view or an in-scene camera, post process effects can be added to the scene's render queue in the order in which they should be applied:
 
     xy::PostProcess::Ptr pp = xy::PostProcess::create<xy::PostBloom>();
     scene.addPostProcess(pp);
