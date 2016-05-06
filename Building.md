@@ -21,6 +21,7 @@ The included cmake file is designed primarily for use on linux systems. Once you
     make
     sudo make install
 
-which will build xygine as a static library in Release mode by default. xygine can also be built in debug mode to generate debug symbols, and as both a static or shared library. When building xygine as a shared library Box2D and SFML must also be installed as shared libraries.
+which will build xygine as a static library in Release mode by default. xygine can also be built in debug mode to generate debug symbols, and as both a static or shared library. *When building xygine as a shared library Box2D and SFML must also be installed as shared libraries.*
+
 ######OS X
-. . .
+The CMake file is occasionally tested on OS X and has been proven to work but as testing is intermittent due to lack of access to hardware breaking changes may unfortunately sometimes occur. *When building xygine as a shared library Box2D and SFML must also be installed as shared libraries.*
