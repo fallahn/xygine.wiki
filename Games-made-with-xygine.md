@@ -1,7 +1,9 @@
 Here are a few examples of games I've made while developing xygine
+##WARNING this page is rather gif heavy
 
 ######Lunar Mooner (WIP)
-[YouTube video](https://www.youtube.com/watch?v=pPLIovbG-vE)
+Space rescue arcade game with XP based progression  
+[![YouTube video](http://djfallen.com/images/lunarmooner.gif)](https://www.youtube.com/watch?v=pPLIovbG-vE)
 
 [Source](https://github.com/fallahn/LunarMooner)
 
@@ -11,6 +13,9 @@ Pronounced 'soothe', Pseuthe is a casual survival game, featuring relaxing music
 
 [Source](https://github.com/fallahn/pseuthe), [Binaries](http://fallahn.itch.io/pseuthe)
 
+######Robo Mower
+Programmable lawn mower fun! Using LOGO style programming what's the most optimal route to mow your lawn?  
+[![Watch on YouTube](http://djfallen.com/images/robomow.gif)](https://www.youtube.com/watch?v=NCYNqkVal9k)
 
 ######D.O.P.E (Defend Our Planet Earth)
 A networked multiplayer clone of Defender, with up to four players online. Currently WIP.
