@@ -15,6 +15,9 @@ An audio source component is used to play back audio clips. Audio clips can eith
 ######CameraComponent
 Cameras can be attached to any entity in the scene so that they may take on their position and rotation in the world. To use a camera first create a camera component and attach it to an entity, before making it the scene's active camera. See [Scene](https://github.com/fallahn/xygine/wiki/Scene) and [Camera](https://github.com/fallahn/xygine/wiki/Camera) for more details.
 
+######ModelComponent
+Using the model component 3D meshes can be rendered within a scene, attached to scene entities. For more information see [MeshRenderer]().
+
 ######ParticleController
 Similar to the `AnimationController` the `ParticleController` component is designed to sit in the scene graph attached to an entity, responding to events in the scene by firing particle systems which wouldn't normally be attached to any one single entity, such as explosions. Particle systems are defined via the `ParticleSystem::Definition` class which contains information about the properties of a particular particle system, such as emit rate or texture. Definitions can be manually configured in code, but also support loading json files, such as those output from utilities including the [particle system editor](https://github.com/fallahn/xygine/tree/master/ParticleEditor), written in .net, found in the xygine repository. The `ParticleController` efficiently recycles existing systems for improved performance.
 
@@ -40,3 +43,6 @@ A templated drawable component which allows easy wrapping of SFML drawables such
     entity->addComponent(textComponent);
 
 When writing custom drawables, however, it is recommended to inherit directly from `Component`.
+
+######SoundPlayer
+To compliment the audio source component, the `SoundPlayer` component allows easy triggering of one-shot sounds within a scene. Create a `SoundPlayer` component and use the `preCache()` function to map sounds to to SoundIDs and load them in to their own buffers. Then using the [Message](https://github.com/fallahn/xygine/wiki/Messages) callback system to supply custom event handlers, or the [Command](https://github.com/fallahn/xygine/wiki/Commands) system, trigger sounds such as laser fire or explosions at specific positions within the `Scene`. The sound player also features up to 16 channels to which sounds can be assigned, with each channel having its own independent volume control for flexible audio management. For instance game sound effects can be assigned to channel 1, and muted when displaying a menu which uses sounds on channel 8.
