@@ -29,7 +29,7 @@ passes on the current elapsed game time, fixed at 1/60 second. This is used to u
 
     draw()
 
-is the top level draw function. `getRenderWindow().clear()` and `getRenderWindow().display()` should both be called here, with your drawing code called in between.
+is the top level draw function, from which all drawing code should be called.
 
 Once you have created your app class, instantiate it in your `main()` function and call `run()`
 
