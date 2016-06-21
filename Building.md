@@ -1,7 +1,7 @@
 ####Dependencies
-SFML 2.x - Version 2.2 or 2.3 Recommended. The very latest version has some breaking changes in the shader API. Eventually xygine will catch up with this.
+SFML 2.x - Building the latest revision is recommended as xygine uses the newer API which deprecates some functions. Once 2.4 is released this will be the recommended version.
 
-Box2D 2.3.2 - Box2D 2.3.0 and possibly 2.3.1 include a bug which breaks generation of small polygon shapes. If you plan to use xygine's physics (which is optional) then the correct version is a must. xygine will build with older versions but you may experience crashes at run time. Some linux repositories include older versions of Box2D so it may be required to build it from the [latest sources](https://github.com/erincatto/Box2D/tree/master/Box2D).
+Box2D 2.3.2 - Again, building the [latest revision](https://github.com/erincatto/Box2D/tree/master/Box2D) is recommended. API breaking changes have been released which make older versions, particularly those found in linux repositories, incompatible.
 
 Optional - Cmake3 or higher. Cmake is optimal for non-windows platforms.
 
