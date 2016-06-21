@@ -16,7 +16,7 @@ targeting an entity via its unique ID means that only that entity will perform t
         LogicNode = 0x4
     };
 
-These IDs then need to be assigned to an entity when it is created, using `addCommandCategories()`. For example and entity may fall into two or more categories, the values of which can be OR'd together:
+These IDs then need to be assigned to an entity when it is created, using `addCommandCategories()`. For example an entity may fall into two or more categories, the values of which can be OR'd together:
 
     entity->addCommandCategories(CommandIds::NPC | CommandIds::LogicNode);
 
