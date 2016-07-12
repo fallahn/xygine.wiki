@@ -23,6 +23,7 @@ A 2D Game Engine Framework built around SFML, xygine implements a scene graph al
     * [RigidBody](https://github.com/fallahn/xygine/wiki/Stock-Components#rigidbodycomponent)
     * [SFDrawableComponent](https://github.com/fallahn/xygine/wiki/Stock-Components#sfdrawablecomponent)
     * [SoundPlayer](https://github.com/fallahn/xygine/wiki/Stock-Components#soundplayer)
+    * [SpriteBatch](https://github.com/fallahn/xygine/wiki/Stock-Components#spritebatch)
 * [Camera](https://github.com/fallahn/xygine/wiki/Camera) 
 * [Messages](https://github.com/fallahn/xygine/wiki/Messages)  
 * [Commands](https://github.com/fallahn/xygine/wiki/Commands)  
