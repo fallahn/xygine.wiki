@@ -24,6 +24,7 @@ A 2D Game Engine Framework built around SFML, xygine implements a scene graph al
     * [SFDrawableComponent](https://github.com/fallahn/xygine/wiki/Stock-Components#sfdrawablecomponent)
     * [SoundPlayer](https://github.com/fallahn/xygine/wiki/Stock-Components#soundplayer)
     * [SpriteBatch](https://github.com/fallahn/xygine/wiki/Stock-Components#spritebatch)
+    * [TileMapLayer](https://github.com/fallahn/xygine/wiki/Stock-Components#tilemaplayer)
 * [Camera](https://github.com/fallahn/xygine/wiki/Camera) 
 * [Messages](https://github.com/fallahn/xygine/wiki/Messages)  
 * [Commands](https://github.com/fallahn/xygine/wiki/Commands)  
@@ -33,6 +34,7 @@ A 2D Game Engine Framework built around SFML, xygine implements a scene graph al
 * [Resource Management](https://github.com/fallahn/xygine/wiki/Resource-Management)
 * [Using Shaders](https://github.com/fallahn/xygine/wiki/Using-Shaders)
 * [Console Input](https://github.com/fallahn/xygine/wiki/Command-Console)
+* [Tiled tmx Map Parser](https://github.com/fallahn/xygine/wiki/Tiled-tmx-map-parser)
 * Networking
 * Mesh Renderer
 
