@@ -65,3 +65,6 @@ A sprite batch needs to be added to an entity belonging to a scene, as it is dra
     scene.addEntity(spriteEntity, xy::Scene::Layer::FrontMiddle);
 
 Note that regardless to which layer the sprite entity is added the sprites will always be drawn on the layer to which the `SpriteBatch` component entity itself was added.
+
+####TileMapLayer
+TileMapLayer components are drawables used to render a single layer of an Orthogonal map loaded by the `tmx::Map` class. TileMapLayer components cannot be created on their own, and must be created via the `tmx::Map` factory function `getDrawable()`. See [tmx map support](https://github.com/fallahn/xygine/wiki/Tiled-tmx-map-parser).
