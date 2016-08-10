@@ -1,5 +1,5 @@
 ####Dependencies
-SFML 2.x - Building the latest revision is recommended as xygine uses the newer API which deprecates some functions. Once 2.4 is released this will be the recommended version.
+SFML 2.4 - xygine uses the updated SFML API, lower releases will not work. Building the latest source is recommended.
 
 Box2D 2.3.2 - Again, building the [latest revision](https://github.com/erincatto/Box2D/tree/master/Box2D) is recommended. API breaking changes have been released which make older versions, particularly those found in linux repositories, incompatible.
 
