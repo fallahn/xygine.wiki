@@ -15,6 +15,9 @@ An audio source component is used to play back audio clips. Audio clips can eith
 ####CameraComponent
 Cameras can be attached to any entity in the scene so that they may take on their position and rotation in the world. To use a camera first create a camera component and attach it to an entity, before making it the scene's active camera. See [Scene](https://github.com/fallahn/xygine/wiki/Scene) and [Camera](https://github.com/fallahn/xygine/wiki/Camera) for more details.
 
+####MeshDrawable
+A drawable component used to draw the 3D scene belonging to a `MeshRenderer`. Although the `MeshRenderer` can be drawn independently it is sometimes desirable to draw the 3D world within a specific layer in a `Scene`. This component can be attached to a node within a scene graph for this purpose. It is generally not recommended to have more than one of these components in a `Scene` from a performance perspective as it will cause the entire 3D scene to be drawn multiple times. In these cases it's better to draw the `MeshRenderer` directly to another buffer such as an `sf::RenderTexture`, and then use that texture with sprites placed within the `Scene`. 
+
 ####ModelComponent
 Using the model component 3D meshes can be rendered within a scene, attached to scene entities. For more information see [MeshRenderer]().
 
