@@ -15,6 +15,7 @@ A 2D Game Engine Framework built around SFML, xygine implements a scene graph al
     * [AudioListener](https://github.com/fallahn/xygine/wiki/Stock-Components#audiolistener)
     * [AudioSource](https://github.com/fallahn/xygine/wiki/Stock-Components#audiosource)
     * [CameraComponent](https://github.com/fallahn/xygine/wiki/Stock-Components#cameracomponent)
+    * [MeshDrawable](https://github.com/fallahn/xygine/wiki/Stock-Components#meshdrawable)
     * [ModelComponent](https://github.com/fallahn/xygine/wiki/Stock-Components#modelcomponent)
     * [ParticleController](https://github.com/fallahn/xygine/wiki/Stock-Components#particlecontroller)
     * [ParticleSystem](https://github.com/fallahn/xygine/wiki/Stock-Components#particlesystem)
