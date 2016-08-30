@@ -4,9 +4,14 @@ xygine
 A 2D Game Engine Framework built around SFML, xygine implements a scene graph along with an Entity Component System. I use this as the starting point for new projects, as it evolves slowly over time. The source for xygine is released under the zlib license in the hope that it may be useful for other people - but offers no warranty that it is fit for any particular purpose, even those for which it was specifically written...  
 
 * [Building xygine](https://github.com/fallahn/xygine/wiki/Building)
+  * [Windows](https://github.com/fallahn/xygine/wiki/Building#windows)
+  * [Linux](https://github.com/fallahn/xygine/wiki/Building#linux)
+  * [OS X](https://github.com/fallahn/xygine/wiki/Building#os-x)
 * [Getting Started](https://github.com/fallahn/xygine/wiki/Getting-Started)  
 * [States](https://github.com/fallahn/xygine/wiki/States) 
 * [Scene](https://github.com/fallahn/xygine/wiki/Scene)  
+  * [Setting the view](https://github.com/fallahn/xygine/wiki/Scene#setting-the-view)
+  * [Post Process effects](https://github.com/fallahn/xygine/wiki/Scene#post-processing)
 * [Entities](https://github.com/fallahn/xygine/wiki/Entities)  
 * [Components](https://github.com/fallahn/xygine/wiki/Components)  
   * [Stock Components](https://github.com/fallahn/xygine/wiki/Stock-Components)
@@ -30,6 +35,10 @@ A 2D Game Engine Framework built around SFML, xygine implements a scene graph al
 * [Messages](https://github.com/fallahn/xygine/wiki/Messages)  
 * [Commands](https://github.com/fallahn/xygine/wiki/Commands)  
 * [Physics](https://github.com/fallahn/xygine/wiki/Physics)
+  * [Collision SHapes](https://github.com/fallahn/xygine/wiki/Physics#collision-shapes)
+  * [Joints](https://github.com/fallahn/xygine/wiki/Physics#joints)
+  * [Callbacks and Events](https://github.com/fallahn/xygine/wiki/Physics#callbacks-and-events)
+  * [Contacts](https://github.com/fallahn/xygine/wiki/Physics#contacts)
 * QuadTree
 * UI
 * [Resource Management](https://github.com/fallahn/xygine/wiki/Resource-Management)
