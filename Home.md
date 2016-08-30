@@ -39,7 +39,7 @@ A 2D Game Engine Framework built around SFML, xygine implements a scene graph al
   * [Joints](https://github.com/fallahn/xygine/wiki/Physics#joints)
   * [Callbacks and Events](https://github.com/fallahn/xygine/wiki/Physics#callbacks-and-events)
   * [Contacts](https://github.com/fallahn/xygine/wiki/Physics#contacts)
-* QuadTree
+* [QuadTree](https://github.com/fallahn/xygine/wiki/Quad-Tree)
 * UI
 * [Resource Management](https://github.com/fallahn/xygine/wiki/Resource-Management)
 * [Using Shaders](https://github.com/fallahn/xygine/wiki/Using-Shaders)
