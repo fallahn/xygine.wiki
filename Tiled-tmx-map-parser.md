@@ -35,6 +35,6 @@ Parsing an entire layer like this is useful for creating static geometry for map
         scene.addEntity(entity, xy::Scene::Layer::FrontMiddle);
     }
 
-Map types such as staggered, isometric or hexagonal are all fully parsed by the map class, but xygine currently does not provide renderers for those types. If a user wishes to implement a renderer themselves, however, using the `Map` API should make things reletively simple.
+Map types such as staggered, isometric or hexagonal are all fully parsed by the map class, but xygine currently does not provide renderers for those types. If a user wishes to implement a renderer themselves, however, using the `Map` API should make things relatively simple.
 
 (1) gzip format currently not supported
