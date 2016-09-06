@@ -46,7 +46,7 @@ A 2D Game Engine Framework built around SFML, xygine implements a scene graph al
 * [Console Input](https://github.com/fallahn/xygine/wiki/Command-Console)
 * [Tiled tmx Map Parser](https://github.com/fallahn/xygine/wiki/Tiled-tmx-map-parser)
 * Networking
-* [Mesh Renderer](https://github.com/fallahn/xygine/wiki/MeshRenderer)
+* [Mesh Renderer](https://github.com/fallahn/xygine/wiki/Mesh-Renderer)
     * [Models](https://github.com/fallahn/xygine/wiki/MeshRenderer#models)
     * [Meshes](https://github.com/fallahn/xygine/wiki/MeshRenderer#meshes)
     * [Materials](https://github.com/fallahn/xygine/wiki/MeshRenderer#materials)
