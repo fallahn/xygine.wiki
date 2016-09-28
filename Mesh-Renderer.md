@@ -12,7 +12,7 @@ The `Mesh` class stores the vertex data used by a model. A single `Mesh` can be 
 this is only required once for each Mesh / ID combination, as the loaded model is now resource managed by the `MeshRenderer`. To create a `Model` component:
 
     auto modelComponent = meshRenderer.createModel(MyMeshID, messageBus);
-    auto entity = xy::Entity::Create(messageBus);
+    auto entity = xy::Entity::create(messageBus);
     entity->addComponent(modelComponent)
     scene.addEntity(entity, xy::Scene::Layer::FrontMiddle);
 
@@ -77,7 +77,7 @@ This usually only needs to be done once, but you may wish to handle the WindowRe
     ...
 
 Drawing 3D components this way is most performant, as they are rendered directly to the output at the correct resolution. The one major drawback of this method, however, is that 3D components will always appear on to of the 2D scene, and cannot be used on a layer elsewhere. This is usually fine, but in some cases it may be preferable to use the `MeshDrawable` component.
-    The `MeshDrawable` component can only be created with `MeshRenderer::createDrawable()`. This function returns a component containing a buffer of the 3D scene, which can be attached to an `Entity` in the 2D scene, as any other component. This way the buffer may be added to a specific layer, and 2D objects may be drawn either in front or behind it. When using the `MeshDrawable` component it is no longer necessary to set the `MeshRenderer` view explicitly but, unfortunately, incurs some performance hit. Not only are the 3D components buffered on to another texture, the buffer is fixed at a resolution of 1920 x 1080 which is often undesired when rendering to a smaller window. While this method also allows post processes to be applied easily to a combined 2D/3D scene, using the [multiple view](https://github.com/fallahn/xygine/wiki/Scene#post-processing) post process method (as opposed to adding post processes directly to the scene) allows post process efects to be used with the `MeshRenderer` when drawing 3D components using the first method.
+    The `MeshDrawable` component can only be created with `MeshRenderer::createDrawable()`. This function returns a component containing a buffer of the 3D scene, which can be attached to an `Entity` in the 2D scene, as any other component. This way the buffer may be added to a specific layer, and 2D objects may be drawn either in front or behind it. When using the `MeshDrawable` component it is no longer necessary to set the `MeshRenderer` view explicitly but, unfortunately, incurs a performance hit, as 3D components are buffered via an intermediate texture. While this method also allows post processes to be applied easily to a combined 2D/3D scene, using the [multiple view](https://github.com/fallahn/xygine/wiki/Scene#post-processing) post process method (as opposed to adding post processes directly to the scene) allows post process efects to be used with the `MeshRenderer` when drawing 3D components using the first method.
 
 #####Pre-transforming models
 Some modelling packages such as Blender use a z-up coordinate system, which differs from the y-up coordinate system used by OpenGL (and therefore xygine). Models loaded with the IQM ModelBuilder (or a custom ModelBuilder) may appear incorrectly oriented within the scene, or much much smaller as xygine units equate approximately to pixels. The Model component has its own set of transforms which can be applied once to correct this.
