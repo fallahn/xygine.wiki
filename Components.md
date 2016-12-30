@@ -24,8 +24,8 @@ Similarly to `onStart()` this function is optionally overridible. It's is called
 
 is optionally overridible if the custom component requires any cleanup code to be executed before it is destroyed. If you override this you *MUST* call `Component::destroy()` from within it to ensure components are properly destroyed.
 
-    sf::FloatRect localBounds();  
-    sf::FloatRect globalBounds();
+    sf::FloatRect localBounds() const;  
+    sf::FloatRect globalBounds() const;
 
 are optionally overridible for objects which contribute to the parent `Entity`s spatial volume, such as custom collision components that share an entity with a `QuadTree` component (see [Quad Tree]()). These should also be implemented for any drawable components, as they are required for render culling. If a custom drawable is not being rendered correctly check that localBounds returns the drawable's AABB in local coordinates, and that globalBounds returns localBounds, usually transformed by the component's transform (assuming it also inherits `sf::Transformable`). Local and global AABBs can be visualised by enabling `drawDebug()` in the `Scene` class.
 
