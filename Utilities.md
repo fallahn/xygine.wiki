@@ -12,5 +12,5 @@ xygine also includes some cross-platform utility functions for common tasks such
 #####xy::Util::ConfigFile
 A [utility class](https://fallahn.github.io/xyDocs/classxy_1_1_util_1_1_config_file.html) for reading and writing configuration files. Useful for storing human readable settings which can be updated at runtime.
 
-#####]xy::FileSystem
+#####xy::FileSystem
 [Cross platform](https://fallahn.github.io/xyDocs/classxy_1_1_file_system.html) file manipulation, such as directory listing, file creation and file path parsing.
