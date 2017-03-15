@@ -1,30 +1,30 @@
 Here are a few examples of games I've made while developing xygine
-##WARNING this page is rather gif heavy
+## WARNING this page is rather gif heavy
 
-####Lunar Mooner (WIP)
+#### Lunar Mooner (WIP)
 Space rescue arcade game with XP based progression  
 [![YouTube video](http://djfallen.com/images/xy/lm_wiki.png)](https://www.youtube.com/watch?v=pPLIovbG-vE)
 
 [Source](https://github.com/fallahn/LunarMooner)
 
-####Pseuthe
+#### Pseuthe
 Pronounced 'soothe', Pseuthe is a casual survival game, featuring relaxing music and abstract visuals.  
 [![Watch on YouTube](http://djfallen.com/images/pseuthe.gif)](https://youtu.be/EOqYMuoxA50)
 
 [Source](https://github.com/fallahn/pseuthe), [Binaries](http://fallahn.itch.io/pseuthe)
 
-####Robo Mower
+#### Robo Mower
 Programmable lawn mower fun! Using LOGO style programming what's the most optimal route to mow your lawn?  
 [![Watch on YouTube](http://djfallen.com/images/xy/romo_wiki.png)](https://www.youtube.com/watch?v=NCYNqkVal9k)
 
 [Source](https://github.com/fallahn/RoboMower)
 
-####D.O.P.E (Defend Our Planet Earth)
+#### D.O.P.E (Defend Our Planet Earth)
 A networked multiplayer clone of Defender, with up to four players online. Currently WIP.
 [![Watch on YouTube](http://djfallen.com/images/dope.gif)](https://www.youtube.com/watch?v=2hTsNkjejnk)
 
 
-####CRUSH
+#### CRUSH
 Crush or be Crushed! A competitive local 2 player game where each player battles to crush all the opponents (and each other!), and fight to be the wearer of the Magic Hat! Currently on hold, but is open source and includes a level editor written in C#
 [![Watch on YouTube](http://djfallen.com/images/crush.gif)](https://youtu.be/g574U0Zlyf8?t=28s)
 
