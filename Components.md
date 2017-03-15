@@ -1,7 +1,7 @@
 Components are used to define the behaviour of entities. Entities can have multiple components attached to them, providing a flexible method of creating new behaviours or graphics. xygine includes a few [stock components](https://github.com/fallahn/xygine/wiki/Stock-Components), but the real power of an ECS system is expressed through creating custom components.
 
 
-#####Custom Components
+##### Custom Components
 Custom components can easily be created by inheriting from `xy::Component` and implementing its pure virtual functions. 
     
     Component::Type type() const;
