@@ -23,7 +23,7 @@ The scene class inherits `sf::Drawable`, and so can draw the entire graph in one
 
     renderTarget.draw(scene);
 
-######Setting the view
+###### Setting the view
 The scene manages its view via a `Camera` component. By default the scene uses its own internal camera, fixed so that the world coordinates 0,0 are positioned in the top left corner, and 1920,1080 in the bottom right. This means that the scene can be drawn right away without setting up any special cameras. The scene's active camera can be set by providing a pointer to a `Camera` component attached to an entity in the scene using `Scene::setActiveCamera()`. `Camera` components assume the transform (translation and rotation) of their parent entities making it easy for the view to follow players or other in-game objects. See the [camera](https://github.com/fallahn/xygine/wiki/Camera) page for more details on their properties and uses. Being able to set the active camera is useful when drawing split screen views, for example:
 
     scene.setActiveCamera(playerOne->getCamera());
@@ -33,7 +33,7 @@ The scene manages its view via a `Camera` component. By default the scene uses i
 
 This assumes the view of each camera is already set up to cover the appropriate sections of the render target.   
 
-######Post Processing
+###### Post Processing
 When rendering with the scene full screen post process effects can easily be applied by creating an effect which inherits `xy::PostProcess`. xygine comes with some example post process effects including [Bloom](https://github.com/fallahn/xygine/blob/master/xygine/src/PostBloom.cpp) and [Chromatic abberation](https://github.com/fallahn/xygine/blob/master/xygine/src/PostChromeAb.cpp). When using a single camera, such as the default view or an in-scene camera, post process effects can be added to the scene's render queue in the order in which they should be applied:
 
     xy::PostProcess::Ptr pp = xy::PostProcess::create<xy::PostBloom>();

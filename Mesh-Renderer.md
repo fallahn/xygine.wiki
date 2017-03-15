@@ -5,10 +5,10 @@ _In short the `MeshRenderer` is unavailable on OS X. The rest of xygine works fi
 
 The `MeshRenderer` is responsible for drawing the model components in a scene. The `MeshRenderer` automatically translates the given scene's camera into 3D space and aligns it with the 2D world so that 3D models will fit, creating a 2.5D like effect. The mesh renderer itself is an SFML drawable, so can be drawn on top of a scene like any other drawable class, but can also return a drawable component, allowing the 3D view to be drawn on any layer in a `Scene`. The 3D rendering system is made up from a collection of classes which together allow the `MeshRenderer` to integrate with a `Scene`, after a small amount of setup. `MeshRenderer` objects are created in the same scope as the scene to which they are applied. They also need their `update()` and `handleMessage()` functions called once per frame, usually directly after updating the scene/handling scene messages.
 
-####Models
+#### Models
 Models are the 3D components which are attached to entities within the scene. They are comprised of Meshes and one or more Materials. The `MeshRenderer` is (as its name implies) in charge of the rendering of `Model` components, unlike other drawables, therefore valid `Model` components can only be created via the `MeshRenderer` factory functions `MeshRenderer::createModel()`.
 
-####Meshes
+#### Meshes
 The `Mesh` class stores the vertex data used by a model. A single `Mesh` can be shared between multiple `Model` components, and even have different materials assigned. As such `Mesh` objects should be resource managed, for which there is a [resource management](https://github.com/fallahn/xygine/wiki/Resource-Management) class. For convenience the `MeshRenderer` manages its own `MeshResource` instance, with which a `Mesh` can be registered along with a unique ID. Mesh data is created or loaded by `ModelBuilder` objects, of which xygine contains implementations for creating quads, cubes, spheres or loading [IQM](http://sauerbraten.org/iqm/) format model files. The `ModelBuilder` interface is designed to be inherited so that the user can implement their own loaders for specific model data types should they need. To load an IQM model for instance:
 
     xy::IQMBuilder ib("path/to/mesh.iqm");
@@ -23,7 +23,7 @@ this is only required once for each Mesh / ID combination, as the loaded model i
 
 Creating a `Model` component this way has the advantage of auto-assigning a default material, managed by the `MeshRenderer`, so that components can be used quickly and easily when drafting code.
 
-####Materials
+#### Materials
 Materials define how a model is drawn. A single `Material` may be assigned to multiple models, and multiple materials may be assigned to one or more sub-meshes within a `Model`. Each Material makes use of single shader program, [resource managed](https://github.com/fallahn/xygine/wiki/Resource-Management) in the same way as all shaders in xygine, which defines how the material is drawn. xygine uses a deferred rendering system and contains a set of shaders designed specifically to work with it. While user shaders can be created they must match the uniform and attribute interface that xygine uses. xygine's shaders cover smooth, coloured, textured and bump mapped rendering, as well as vertex painted meshes. All the shaders also have a vertex skinned variant, used by animated models. These can be combined as necessary using sets of defines to declare which features are needed in a particular shader. To load a shader for a textured model with bump mapping:
 
     m_shaderResource.preload(ShaderId::TexturedBumped, DEFERRED_TEXTURED_BUMPED_SKINNED_VERTEX, DEFERRED_TEXTURED_BUMPED_FRAGMENT);
@@ -56,7 +56,7 @@ which will apply the material to the first Mesh within the model and, optionally
 
 will apply the material to a specific sub-mesh.
 
-#####Shadow Casting
+##### Shadow Casting
 The `MeshRenderer` simulates up to 8 active point lights (more may exist in the scene) and a single directional light. Point lights are created via the `PointLight` component and attached to entities within the scene. The directional light can be configured via `xy::Scene::getSkyLight()`. Lights are all active by default, when they have an intensity value greater than zero. To cast shadows, however, point lights must have `enableShadowCasting()` explicitly called on them. Materials which cast shadows also require a specific pass to be enabled on them. First a shadow rendering shader must be created, using the skinned variant for animated models:
 
     shaderResource.preload(ShaderID::ShadowSkinned, SHADOW_VERTEX_SKINNED, xy::Shader::Mesh::ShadowFragment);
@@ -84,7 +84,7 @@ This usually only needs to be done once, but you may wish to handle the WindowRe
 Drawing 3D components this way is most performant, as they are rendered directly to the output at the correct resolution. The one major drawback of this method, however, is that 3D components will always appear on to of the 2D scene, and cannot be used on a layer elsewhere. This is usually fine, but in some cases it may be preferable to use the `MeshDrawable` component.
     The `MeshDrawable` component can only be created with `MeshRenderer::createDrawable()`. This function returns a component containing a buffer of the 3D scene, which can be attached to an `Entity` in the 2D scene, as any other component. This way the buffer may be added to a specific layer, and 2D objects may be drawn either in front or behind it. When using the `MeshDrawable` component it is no longer necessary to set the `MeshRenderer` view explicitly but, unfortunately, incurs a performance hit, as 3D components are buffered via an intermediate texture. While this method also allows post processes to be applied easily to a combined 2D/3D scene, using the [multiple view](https://github.com/fallahn/xygine/wiki/Scene#post-processing) post process method (as opposed to adding post processes directly to the scene) allows post process efects to be used with the `MeshRenderer` when drawing 3D components using the first method.
 
-#####Pre-transforming models
+##### Pre-transforming models
 Some modelling packages such as Blender use a z-up coordinate system, which differs from the y-up coordinate system used by OpenGL (and therefore xygine). Models loaded with the IQM ModelBuilder (or a custom ModelBuilder) may appear incorrectly oriented within the scene, or much much smaller as xygine units equate approximately to pixels. The Model component has its own set of transforms which can be applied once to correct this.
 
     auto model = meshRenderer.createModel(MyModelID, messageBus);

@@ -20,7 +20,7 @@ One exception to this is when sending messages from within a component, where th
 IMPORTANT. `MyEventData` should be a trivial struct, with no more than a few POD type members. Trying to send a complicated object attached to a message is a sure fire way to induce trouble. If you want to broadcast more complicated data, then attach a pointer to that object to the message, not the object itself.
 
 
-######Receiving messages
+###### Receiving messages
 All messages are despatched from `xy::App` via `handleMessages()` where they can be passed down through the game systems hierarchy. Objects like entities already have message handling functions, and components use a MessageHandler callback system (see [components](https://github.com/fallahn/xygine/wiki/Components#message-handlers)). To act on a message first check the message ID, then retrieve the data if necessary:
 
     if(msg.id == MyMessageId::SomeEvent)

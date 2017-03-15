@@ -1,6 +1,6 @@
 Entities represent the bare essential for any game object. By themselves they contain nothing more than a transform. The transform of an entity can either be queried in world space - that is the absolute position, rotation and scale in the world - or relatively to its parent. Entities have a parent/child relationship; any entity can be a parent with one or more children, all of whom take on the transform of their parent, and, once inserted into the scene, have exactly one parent. Entities have their appearance and behaviour defined by attaching one or more [components](https://github.com/fallahn/xygine/wiki/Components). It is the components who decide how the entities are drawn, and how the motion of the entity is influenced. Entities can also receive [commands](https://github.com/fallahn/xygine/wiki/Commands), targeted by either their unique ID or an assigned command category. Before an entity can be drawn or may influence the scene in any way, they must be explicitly added to the scene graph.
 
-######Basic usage
+###### Basic usage
 To create an empty entity you need to instantiate it via `unique_ptr`, for which there is an alias: `xy::Entity::Ptr`.
 
     xy::Entity::Ptr myEntity = xy::Entity::create(messageBus);
