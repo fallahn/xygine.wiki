@@ -3,63 +3,41 @@
 
 A 2D Game Engine Framework built around SFML, xygine implements a scene graph along with an Entity Component System. I use this as the starting point for new projects, as it evolves slowly over time. The source for xygine is released under the zlib license in the hope that it may be useful for other people - but offers no warranty that it is fit for any particular purpose, even those for which it was specifically written...  
 
-* [Building xygine](https://github.com/fallahn/xygine/wiki/Building)
-  * [Windows](https://github.com/fallahn/xygine/wiki/Building#windows)
-  * [Linux](https://github.com/fallahn/xygine/wiki/Building#linux)
-  * [OS X](https://github.com/fallahn/xygine/wiki/Building#os-x)
-* [Getting Started](https://github.com/fallahn/xygine/wiki/Getting-Started)  
+NOTE: Some comments in the sources refer to this as xyginext. This is the working name of the second revision of xygine, and is interchangable with 'xygine' in its current form.
+
+* [Building xygine]()
+  * [Windows]()
+  * [Linux]()
+  * [OS X]()
+* [Getting Started]()  
 * [States](https://github.com/fallahn/xygine/wiki/States) 
-* [Scene](https://github.com/fallahn/xygine/wiki/Scene)  
-  * [Setting the view](https://github.com/fallahn/xygine/wiki/Scene#setting-the-view)
-  * [Post Process effects](https://github.com/fallahn/xygine/wiki/Scene#post-processing)
-* [Entities](https://github.com/fallahn/xygine/wiki/Entities)  
-* [Components](https://github.com/fallahn/xygine/wiki/Components)  
-  * [Stock Components](https://github.com/fallahn/xygine/wiki/Stock-Components)
-    * [AnimatedDrawable](https://github.com/fallahn/xygine/wiki/Stock-Components#animateddrawable)
-    * [AnimationController](https://github.com/fallahn/xygine/wiki/Stock-Components#animationcontroller)
-    * [AudioListener](https://github.com/fallahn/xygine/wiki/Stock-Components#audiolistener)
-    * [AudioSource](https://github.com/fallahn/xygine/wiki/Stock-Components#audiosource)
-    * [CameraComponent](https://github.com/fallahn/xygine/wiki/Stock-Components#cameracomponent)
-    * [MeshDrawable](https://github.com/fallahn/xygine/wiki/Stock-Components#meshdrawable)
-    * [ModelComponent](https://github.com/fallahn/xygine/wiki/Stock-Components#modelcomponent)
-    * [ParticleController](https://github.com/fallahn/xygine/wiki/Stock-Components#particlecontroller)
-    * [ParticleSystem](https://github.com/fallahn/xygine/wiki/Stock-Components#particlesystem)
-    * [PointLight](https://github.com/fallahn/xygine/wiki/Stock-Components#pointlight)
-    * [QuadTreeComponent](https://github.com/fallahn/xygine/wiki/Stock-Components#quadtreecomponent)
-    * [RigidBody](https://github.com/fallahn/xygine/wiki/Stock-Components#rigidbodycomponent)
-    * [SFDrawableComponent](https://github.com/fallahn/xygine/wiki/Stock-Components#sfdrawablecomponent)
-    * [SoundPlayer](https://github.com/fallahn/xygine/wiki/Stock-Components#soundplayer)
-    * [SpriteBatch](https://github.com/fallahn/xygine/wiki/Stock-Components#spritebatch)
-    * [TileMapLayer](https://github.com/fallahn/xygine/wiki/Stock-Components#tilemaplayer)
-* [Camera](https://github.com/fallahn/xygine/wiki/Camera) 
+* [Scene]()  
+  * [Setting the view]()
+  * [Post Process effects]()
+* [Entities]()  
+* [Components]()  
+  * [Stock Components]()
+    * [TODO]()
+* [Camera]() 
 * [Messages](https://github.com/fallahn/xygine/wiki/Messages)  
 * [Commands](https://github.com/fallahn/xygine/wiki/Commands)  
-* [Physics](https://github.com/fallahn/xygine/wiki/Physics)
-  * [Collision Shapes](https://github.com/fallahn/xygine/wiki/Physics#collision-shapes)
-  * [Joints](https://github.com/fallahn/xygine/wiki/Physics#joints)
-  * [Callbacks and Events](https://github.com/fallahn/xygine/wiki/Physics#callbacks-and-events)
-  * [Contacts](https://github.com/fallahn/xygine/wiki/Physics#contacts)
 * [QuadTree](https://github.com/fallahn/xygine/wiki/Quad-Tree)
-* [UI](https://github.com/fallahn/xygine/wiki/User-Interface-(UI))
-    * [Immediate Mode UIs](https://github.com/fallahn/xygine/wiki/User-Interface-(UI)#immediate-mode-user-interfaces)
-    * [Callback based UIs](https://github.com/fallahn/xygine/wiki/User-Interface-(UI)#traditional-mode-user-interfaces)
+* [UI]()
+    * [Immediate Mode UIs]()
+    * [Callback based UIs]()
 * [Resource Management](https://github.com/fallahn/xygine/wiki/Resource-Management)
-* [Using Shaders](https://github.com/fallahn/xygine/wiki/Using-Shaders)
-* [Console Input](https://github.com/fallahn/xygine/wiki/Command-Console)
-* [Tiled tmx Map Parser](https://github.com/fallahn/xygine/wiki/Tiled-tmx-map-parser)
+* [Console Input]()
+
 * Networking
-* [Mesh Renderer](https://github.com/fallahn/xygine/wiki/Mesh-Renderer)
-    * [Models](https://github.com/fallahn/xygine/wiki/Mesh-Renderer#models)
-    * [Meshes](https://github.com/fallahn/xygine/wiki/Mesh-Renderer#meshes)
-    * [Materials](https://github.com/fallahn/xygine/wiki/Mesh-Renderer#materials)
-    * [Drawing 3D Models](https://github.com/fallahn/xygine/wiki/Mesh-Renderer#drawing-3d-components)
 * [Utilities](https://github.com/fallahn/xygine/wiki/Utilities)
 
-Up to date [API Documentation](https://fallahn.github.io/xyDocs/) can be generated by running [Doxygen](http://www.stack.nl/~dimitri/doxygen/index.html) in the [Documention](https://github.com/fallahn/xygine/tree/master/xygine/documentation) directory.
+Up to date [API Documentation](https://fallahn.github.io/xyDocs/) can be generated by running [Doxygen](http://www.stack.nl/~dimitri/doxygen/index.html) in the [Documention](https://github.com/fallahn/xygine/tree/master/xyginext/doc) directory.
+
+The older version of xygine used to make games such as [DoodleBob]() can be found in the legacy branch, and the documentation is [here](https://github.com/fallahn/xygine/wiki/Home-Legacy).
 
 -----------------------------------------------------------------------
 
-Matt Marchant 2014 - 2016  
+(c) Matt Marchant 2017 & github contributors  
 http://trederia.blogspot.com  
 
 xygine - Zlib license.  
