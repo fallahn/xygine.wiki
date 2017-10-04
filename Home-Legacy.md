@@ -1,4 +1,4 @@
-[[https://github.com/fallahn/xygine/blob/master/xygine/logo.png|alt=logo]] xygine
+[[https://github.com/fallahn/xygine/blob/master/xyginext/logo.png|alt=logo]] xygine
 ------
 
 ##### This is the documentation for the legacy branch of xygine. The current wiki pages can be found [here](https://github.com/fallahn/xygine/wiki/Home).
