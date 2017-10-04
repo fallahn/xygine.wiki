@@ -1,8 +1,12 @@
+### This is legacy documentation
+Current Wiki index can be found [here](https://github.com/fallahn/xygine/wiki/Home)
+
+
 xygine provides the option to use Box2D for collision detection and physics simulation. By default Box2D is not invoked by xygine unless an instance of `xy::Physics::World` exists. The best place to create this is in the same scope as `xy::Scene` as physics components in the scene graph rely on the existence of the physics world. The physics world class has a few options, including the ability to set the gravity (which defaults to that approximately of Earth's), setting the pixel scale - that is the number of SFML pixels mapped per metre in the physics world, as well as inheriting from `sf::Drawable`. The latter is useful because it means you can directly draw physics debug output as easily as any other SFML drawable object:
 
     renderTarget.draw(physicsWorld);
 
-The physics world class requires a valid message bus object on construction, which allows physics events to be broadcast via messages. These messages can then be interpreted by any part of xygine. (see Callbacks and Events, [below](https://github.com/fallahn/xygine/wiki/Physics#callbacks-and-events)).
+The physics world class requires a valid message bus object on construction, which allows physics events to be broadcast via messages. These messages can then be interpreted by any part of xygine. (see Callbacks and Events, [below](https://github.com/fallahn/xygine/wiki/Physics-Legacy#callbacks-and-events)).
     Once a physics world has been created entities may then have a `RigidBody` component attached to them. Each entity may only have one body attached, and once attached the transform of the entity can no longer be updated manually. Entity positions, therefore, should first be set if they need to be spawned in a particular location, before attaching the `RigidBody` component. The component will then be initialised at this position. `RigidBody` components can be any of the three types of components offered by Box2D - Static, Dynamic or Kinematic. As xygine relies entirely on Box2D for its default physics the [Box2D documentation](http://box2d.org/manual.pdf) can offer valuable insight to the design and use of xygine's physics system, and details the types of available rigid bodies. The `RigidBody` component can be created via the appropriate factory function:
 
     auto rigidBody = xy::Component::create<xy::Physics::RigidBody>(messageBus, xy::Physics::BodyType::Dynamic);

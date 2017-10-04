@@ -1,3 +1,7 @@
+### This is legacy documentation
+Current Wiki index can be found [here](https://github.com/fallahn/xygine/wiki/Home)
+
+
 Once you have compiled the library with the compiler of your choice, simply link it to your new project, along with the SFML libraries and Box2D library. xygine requires all five components of SFML - system, windows, graphics, audio and networking, and uses Box2D for its default physics implementation.  
 
 To use the library create a new class which inherits `xy::App` and implement the virtual functions:
@@ -21,7 +25,7 @@ pass on any window event and system messages respectively. See [messages](https:
 
     registerStates()
 
-is needed when using the state stack implementation of xygine. When creating new game states (deriving from `xy::State`) they need to be registered with the `StateStack` instance of your game. See the [Example](https://github.com/fallahn/xygine/tree/master/Example) directory for a demo project which shows how to create a basic state which uses the xygine UI controls to create a menu.  
+is needed when using the state stack implementation of xygine. When creating new game states (deriving from `xy::State`) they need to be registered with the `StateStack` instance of your game. See the [Example](https://github.com/fallahn/xygine/tree/legacy/Example) directory for a demo project which shows how to create a basic state which uses the xygine UI controls to create a menu.  
 
     updateApp()
 

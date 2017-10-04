@@ -1,4 +1,8 @@
-To facilitate updating of xygine properties at runtime, xygine implements a console which can be opened by pressing F1. The console outputs messages reported by the [Logger](https://github.com/fallahn/xygine/blob/master/xygine/include/xygine/Log.hpp) class, and allows input of commands to xygine. By default there are only a few commands registered with the console, which can be listed with the command `list_all`. The power of the console comes from its ability to allow registering custom commands via callbacks, written in code. For example the [`Scene`](https://github.com/fallahn/xygine/wiki/Scene) class registers a command "r_drawDebug" which accepts a boolean value that turns on or off the debug display output when a `Scene` object is active:
+### This is legacy documentation
+Current Wiki index can be found [here](https://github.com/fallahn/xygine/wiki/Home)
+
+
+To facilitate updating of xygine properties at runtime, xygine implements a console which can be opened by pressing F1. The console outputs messages reported by the [Logger](https://github.com/fallahn/xygine/blob/legacy/xygine/include/xygine/Log.hpp) class, and allows input of commands to xygine. By default there are only a few commands registered with the console, which can be listed with the command `list_all`. The power of the console comes from its ability to allow registering custom commands via callbacks, written in code. For example the [`Scene`](https://github.com/fallahn/xygine/wiki/Scene-Legacy) class registers a command "r_drawDebug" which accepts a boolean value that turns on or off the debug display output when a `Scene` object is active:
 
     xy::Console::addCommand("r_drawDebug",
         [this](const std::string& params)

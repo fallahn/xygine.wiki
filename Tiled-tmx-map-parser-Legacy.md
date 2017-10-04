@@ -1,3 +1,7 @@
+### This is legacy documentation
+Current Wiki index can be found [here](https://github.com/fallahn/xygine/wiki/Home)
+
+
 The `xy::tmx::Map` class is provided to parse the xml format map files created with the [Tiled](http://www.mapeditor.org/) 2D tile map editor. The map class can be used to completely parse an xml document, including zlib compressed files[1], and provide read-only access to the data stored within via a simple API.
 
     xy::tmx::Map map;
@@ -6,7 +10,7 @@ The `xy::tmx::Map` class is provided to parse the xml format map files created w
         const auto& layers = map.getLayers();
     }
 
-The map parsing / loading of data is deliberately separated out from rendering to provide more flexibility. Once the map data is loaded the user is then free to create any kind of renderer he or she wishes with the data. xygine does, however, include some basic rendering functionality for Orthogonal type maps, and also provides an interface for creating [Physics](https://github.com/fallahn/xygine/wiki/Physics) components from tmx map objects. To render an orthogonal map, first load the map file with the `Map` class, then use the `getDrawable()` function:
+The map parsing / loading of data is deliberately separated out from rendering to provide more flexibility. Once the map data is loaded the user is then free to create any kind of renderer he or she wishes with the data. xygine does, however, include some basic rendering functionality for Orthogonal type maps, and also provides an interface for creating [Physics](https://github.com/fallahn/xygine/wiki/Physics-Legacy) components from tmx map objects. To render an orthogonal map, first load the map file with the `Map` class, then use the `getDrawable()` function:
 
     auto drawable = map.getDrawable(messagebus, *map.getLayers()[0], textureResource, shaderResource);
     auto entity = xy::Entity::Create(messagebus);

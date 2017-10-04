@@ -1,3 +1,7 @@
+### This is legacy documentation
+Current Wiki index can be found [here](https://github.com/fallahn/xygine/wiki/Home)
+
+
 xygine provides two types of user interface, both of which are designed to be easily extended by user applications. For rapid prototyping and debugging xygine allows creation of immediate mode UIs using the popular [ImGui](https://github.com/ocornut/imgui) library. It also has a set of classes designed for in-game menus based upon a callback system, which can be found in the `UI` namespace.
 
 #### Immediate mode user interfaces
@@ -53,7 +57,7 @@ The xygine application will then remove *all* windows currently registered via t
 The `imgui/CommonDialogs` header contains functions for creating oft-used windows such as a file browse dialogue, or a message window. While `nim` windows are useful for this kind of work they can be slightly more demanding on drawing, and are also not easily customisable with sfml sprites, graphics or textures. For example building a main menu for your game would likely be more suited to more tradition callback style user interfaces.
 
 #### Traditional mode user interfaces
-xygine's `UI` namespace contains a series of classes used for creating menus and user interfaces based around a callback design. All classes are derived from `xy::UI::Control`, allowing custom controls to easily be created and integrated with the existing UI classes. To create a UI layout first a container object must be created, usually as a member of the class to which is belongs, for example the [MenuMainState](https://github.com/fallahn/xygine/blob/master/Example/include/MenuMainState.hpp) class found in the example application. Container objects should handle any events via `handleEvent()` which also takes a parameter containing the current mouse position, as this is used when updating the UI controls with user input. `Container::update()` can also be optionally called once per frame, which in turn calls `update()` on each child control. This may be necessary if a control requires time-based animation updates for example. Controls should be added to a container via the templated factory function:
+xygine's `UI` namespace contains a series of classes used for creating menus and user interfaces based around a callback design. All classes are derived from `xy::UI::Control`, allowing custom controls to easily be created and integrated with the existing UI classes. To create a UI layout first a container object must be created, usually as a member of the class to which is belongs, for example the [MenuMainState](https://github.com/fallahn/xygine/blob/legacy/Example/include/MenuMainState.hpp) class found in the example application. Container objects should handle any events via `handleEvent()` which also takes a parameter containing the current mouse position, as this is used when updating the UI controls with user input. `Container::update()` can also be optionally called once per frame, which in turn calls `update()` on each child control. This may be necessary if a control requires time-based animation updates for example. Controls should be added to a container via the templated factory function:
 
     auto button = xy::UI::create<xy::UI::Button>(font, buttonTexture);
     button->setText("Click Me!");

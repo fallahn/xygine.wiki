@@ -1,3 +1,7 @@
+### This is legacy documentation
+Current Wiki index can be found [here](https://github.com/fallahn/xygine/wiki/Home)
+
+
 #### Dependencies
 SFML 2.4.0 - xygine uses the updated SFML API, other releases will not work. Building the latest source is recommended.
 

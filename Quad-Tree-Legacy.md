@@ -1,4 +1,8 @@
-Each instance of a `Scene` contains its own [quad tree](https://en.wikipedia.org/wiki/Quadtree). Entities with a `QuadTreeComponent` attached to them are entered into the scene's quad tree for partitioning when they are added to the scene. Creating a `QuadTreeComponent` requires a reference to the active message bus, and an `sf::FloatRect` which defines the component size in local coordinates relative to the parent entity.
+### This is legacy documentation
+Current Wiki index can be found [here](https://github.com/fallahn/xygine/wiki/Home)
+
+
+Each instance of a `Scene` contains its own [quad tree](https://en.wikipedia.org/wiki/Quadtree-Legacy). Entities with a `QuadTreeComponent` attached to them are entered into the scene's quad tree for partitioning when they are added to the scene. Creating a `QuadTreeComponent` requires a reference to the active message bus, and an `sf::FloatRect` which defines the component size in local coordinates relative to the parent entity.
 
     auto qtc = xy::Component::create<xy::QuadTreeComponent>(messageBus, {-10.f, -10.f, 20.f, 20.f});
 

@@ -1,4 +1,8 @@
-Not only does xygine provide and interface full screen [post process](https://github.com/fallahn/xygine/wiki/Scene#post-processing) effects using shaders, it contains utility classes for easily adding shader effects to custom drawables. To quickly add a shader interface to a custom drawable class simply inherit `xy::ShaderProperty`. This adds accessors and a shader property to the class, as well as a function for disabling and enabling shader effects at runtime. For example:
+### This is legacy documentation
+Current Wiki index can be found [here](https://github.com/fallahn/xygine/wiki/Home)
+
+
+Not only does xygine provide and interface full screen [post process](https://github.com/fallahn/xygine/wiki/Scene-Legacy#post-processing) effects using shaders, it contains utility classes for easily adding shader effects to custom drawables. To quickly add a shader interface to a custom drawable class simply inherit `xy::ShaderProperty`. This adds accessors and a shader property to the class, as well as a function for disabling and enabling shader effects at runtime. For example:
 
     class MyDrawable final : public sf::Drawable, public xy::ShaderProperty
     {

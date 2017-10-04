@@ -1,3 +1,7 @@
+### This is legacy documentation
+Current Wiki index can be found [here](https://github.com/fallahn/xygine/wiki/Home)
+
+
 By default the scene class uses a static view to render the scene. The camera component allows you to control the view via an entity in the scene graph. For example if you want the view to follow a player attach a camera component to either the player entity, or one of its children. When attaching the camera make sure you save the pointer returned by the `addComponent()` function, and set the scene's active camera with it.
 
     xy::Camera::Ptr camera = xy::Component::create<xy::Camera>(messageBus, view);
@@ -22,8 +26,8 @@ You can set the zoom of the camera as a ratio of the reference view supplied whe
 
     void setViewport(const sf::FloatRect&);
 
-Setting the viewport defines how much of the screen is covered by the camera. This is explained in the [SFML documentation](http://www.sfml-dev.org/documentation/2.3.2/classsf_1_1View.php#a8eaec46b7d332fe834f016d0187d4b4a). The viewport property is useful for rendering [split screen](https://github.com/fallahn/xygine/wiki/Scene#setting-the-view) games or multiple views at once. If using `PostProcess` effects which do not require letterboxing then setting the viewport to 0,0,1,1 will repair any double letterboxing (appearing as squashed images) which may occur.  
+Setting the viewport defines how much of the screen is covered by the camera. This is explained in the [SFML documentation](http://www.sfml-dev.org/documentation/2.3.2/classsf_1_1View.php#a8eaec46b7d332fe834f016d0187d4b4a). The viewport property is useful for rendering [split screen](https://github.com/fallahn/xygine/wiki/Scene-Legacy#setting-the-view) games or multiple views at once. If using `PostProcess` effects which do not require letterboxing then setting the viewport to 0,0,1,1 will repair any double letterboxing (appearing as squashed images) which may occur.  
 
     void setClearColour(const sf::color&)
 
-Setting the clear colour of a camera defines which colour a [post process](https://github.com/fallahn/xygine/wiki/Scene#post-processing) buffer is cleared to, before being drawn on. Right now, there's not much use for this.
+Setting the clear colour of a camera defines which colour a [post process](https://github.com/fallahn/xygine/wiki/Scene-Legacy#post-processing) buffer is cleared to, before being drawn on. Right now, there's not much use for this.
