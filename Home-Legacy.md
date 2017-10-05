@@ -35,7 +35,7 @@ A 2D Game Engine Framework built around SFML, xygine implements a scene graph al
     * [TileMapLayer](https://github.com/fallahn/xygine/wiki/Stock-Components-Legacy#tilemaplayer)
 * [Camera](https://github.com/fallahn/xygine/wiki/Camera-Legacy) 
 * [Messages](https://github.com/fallahn/xygine/wiki/Messages)  
-* [Commands](https://github.com/fallahn/xygine/wiki/Commands)  
+* [Commands](https://github.com/fallahn/xygine/wiki/Commands-Legacy)  
 * [Physics](https://github.com/fallahn/xygine/wiki/Physics-Legacy)
   * [Collision Shapes](https://github.com/fallahn/xygine/wiki/Physics-Legacy#collision-shapes)
   * [Joints](https://github.com/fallahn/xygine/wiki/Physics-Legacy#joints)
