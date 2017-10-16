@@ -1,6 +1,3 @@
-Directors
----------
-
 Unlike [entities](), [components]() or [systems]() a `Director` class acts as
 an observer of a [scene](https://github.com/fallahn/xygine/wiki/Scene), rather than interact with it directly. Inheriting the
 `xy::Director` interface provides thre functions:

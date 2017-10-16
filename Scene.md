@@ -1,6 +1,3 @@
-Scenes
-------
-
 Scenes are the central hub in xygine where logic and rendering meet. A scene encapsulates the ECS,
 event handling and rendering in a single class. When a new [State]https://github.com/fallahn/xygine/wiki/States) is pushed on to the stack
 the first thing to do should be to initialise a `Scene` as a member of the state, by providing it
