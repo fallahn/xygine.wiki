@@ -13,15 +13,11 @@ The easiest route on Windows is to use the included Visual Studio 2017 solution,
 
 ![](http://djfallen.com/images/xy/config_manager.png)
 
-###### Linux
-The included cmake file is designed primarily for use on linux systems. Once you have the dependencies installed run the included cmake file in the xygine directory
+###### Everything else
+A cmake configuration is included, and should be straightforward if you are familiar with CMake. For those not familiar with cmake, executing the following commands in the root folder should get you started (Make sure dependencies are installed beforehand):
 
-    cd xygine && mkdir build && cd build
+    cd xyginext && mkdir build && cd build
     cmake ..
-    make
-    sudo make install
+    cmake --build . --target install
 
-which will build xygine as a static library in Release mode by default. xygine can also be built in debug mode to generate debug symbols, and as both a static or shared library.
-
-###### macOS
-xygine can be built similarly to linux, using the CMake file provided.
+By default this will generate dynamic libraries in Debug mode. This can be modified using the standard CMake [variables](https://cmake.org/cmake/help/v3.10/manual/cmake-variables.7.html)
