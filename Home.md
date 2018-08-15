@@ -6,9 +6,6 @@ A 2D Game Engine Framework built around SFML, xygine implements a scene graph al
 NOTE: Some comments in the sources refer to this as xyginext. This is the working name of the second revision of xygine, and is interchangable with 'xygine' in its current form.
 
 * [Building xygine](https://github.com/fallahn/xygine/wiki/Building)
-  * [Windows](https://github.com/fallahn/xygine/wiki/Building#windows)
-  * [Linux](https://github.com/fallahn/xygine/wiki/Building#everything-else)
-  * [macOS](https://github.com/fallahn/xygine/wiki/Building#everything-else)
 * [Getting Started](https://github.com/fallahn/xygine/wiki/Getting-Started)  
 * [States](https://github.com/fallahn/xygine/wiki/States) 
 * [Scene](https://github.com/fallahn/xygine/wiki/Scene)  
