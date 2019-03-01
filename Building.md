@@ -5,7 +5,7 @@
 
 Optional - Cmake3 or higher. Cmake is optimal for non-windows platforms.
 
-Compiler with at least partial C++14 support, notibly for `std::make_unique`. Visual Studio 2013 and higher has been tested to work, as has gcc4.9+ and Xcode 9+
+Compiler with C++17 support - VS2017, gcc6+, clang or XCode 10
 
 #### Building
 ###### Visual Studio
@@ -23,4 +23,4 @@ A cmake configuration is included, and should be straightforward if you are fami
 By default this will generate dynamic libraries in Debug mode. This can be modified using the standard CMake [variables](https://cmake.org/cmake/help/v3.10/manual/cmake-variables.7.html)
 
 Other cmake variables:
-- `BUILD_DEMO`: True to build the demo
+- `BUILD_DEMO`: ON to build the demo
