@@ -1,7 +1,14 @@
 Here are a few examples of games I've made while developing xygine
 ### WARNING this page is rather gif heavy
 
-#### Castle Clamber
+#### Mow Problem
+Modern remake of Robo Mower (below). Use block style programming to guide your lawn mower around
+a variety of intricate gardens
+[![YouTube video](http://djfallen.com/images/xy/mow_wiki.jpg)](https://youtu.be/2IfZ0ahjY4s)
+
+[Steam Store Page](https://store.steampowered.com/app/1037140/Mow_Problem/)
+
+##### Castle Clamber
 Retro styled arcade game with online and local multiplayer  
 [![YouTube video](http://djfallen.com/images/xy/clamber_wiki.png)](https://youtu.be/550HhToTQ1s)
 
