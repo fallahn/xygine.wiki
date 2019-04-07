@@ -4,7 +4,7 @@ Here are a few examples of games I've made while developing xygine
 #### Mow Problem
 Modern remake of Robo Mower (below). Use block style programming to guide your lawn mower around
 a variety of intricate gardens
-[![YouTube video](http://djfallen.com/images/xy/mow_wiki.jpg)](https://youtu.be/2IfZ0ahjY4s)
+[![YouTube video](http://djfallen.com/images/xy/mow_wiki.jpg)](https://youtu.be/CbpOH8lIGC0)
 
 [Steam Store Page](https://store.steampowered.com/app/1037140/Mow_Problem/)
 
