@@ -11,7 +11,7 @@ scene. Each of which can be done using the following functions:
 It is important that these are set up first, because other classes, such as entities, depend on the
 scene being in a ready state. For more detailed information on each of the above see their respective pages:
 
-* [Systems]()
+* [Systems](https://github.com/fallahn/xygine/wiki/Entity-Component-System#systems)
 * [Directors](https://github.com/fallahn/xygine/wiki/Directors)
 * [Post Processes]()
 
@@ -50,7 +50,7 @@ Multiple scenes can exist at once, so it's trivial to separate in-game rendering
 for example. This may be the case when using a post process effect which should be applied only to the
 game rendering, but not the user interface. In such a case the game scene would be initialised with the
 required post process effect, and a second scene containing UI elements initialised without. The two scenes
-can then be updated then drawn one after another. Contructing both scenes with the same message bus instance
+can then be updated then drawn one after another. Constructing both scenes with the same message bus instance
 means that messages are easily shared between them.
 
     void MyScene::draw()
