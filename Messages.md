@@ -15,7 +15,7 @@ To send a message over the message bus use the `MessageBus::post()` function, pr
     auto msg = messageBus.post<MyEventData>(MyMessageId::SomeEvent);
     msg->myProperty = myValue;
 
-One exception to this is when sending messages from within a component, where the message bus is not directly accessible. In these cases use `Component::sendMessage<T>()` which behaves in exactly the same way.  
+Systems and Directors have a `postMessage<T>()` function precisely for this purpose.  
 
 IMPORTANT. `MyEventData` should be a trivial struct, with no more than a few POD type members. Trying to send a complicated object attached to a message is a sure fire way to induce trouble. If you want to broadcast more complicated data, then attach a pointer to that object to the message, not the object itself.
 
