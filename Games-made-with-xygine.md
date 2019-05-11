@@ -1,6 +1,12 @@
 Here are a few examples of games I've made while developing xygine
 ### WARNING this page is rather gif heavy
 
+#### OSGC - Open Source Games Collection
+A series of prototypes and mini games in a plugin format written for a game browser front-end
+![OSGC](http://djfallen.com/images/xy/sr_xy_wiki.png)
+
+[Source](https://github.com/fallahn/osgc) [Binaries](https://fallahn.itch.io/osgc-open-source-game-collection)
+
 #### Mow Problem
 Modern remake of Robo Mower (below). Use block style programming to guide your lawn mower around
 a variety of intricate gardens
