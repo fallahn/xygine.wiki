@@ -1,6 +1,12 @@
 Here are a few examples of games I've made while developing xygine
 ### WARNING this page is rather gif heavy
 
+#### Drone Drop
+An 8-bit Amstrad CPC inspired action game, built as an [OSGC](https://github.com/fallahn/osgc) plugin (see below)  
+[![Drone Drop](http://djfallen.com/images/xy/dd_wiki.png)](https://www.youtube.com/watch?v=JpYJ7ScvL4A)  
+
+[Source](https://github.com/fallahn/osgc/tree/master/shooter) [Binaries](https://fallahn.itch.io/osgc-open-source-game-collection)
+
 #### OSGC - Open Source Games Collection
 A series of prototypes and mini games in a plugin format written for a game browser front-end
 ![OSGC](http://djfallen.com/images/xy/sr_xy_wiki.png)
