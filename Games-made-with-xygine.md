@@ -1,6 +1,12 @@
 Here are a few examples of games I've made while developing xygine
 ### WARNING this page is rather gif heavy
 
+#### Desert Island Duel
+4 Player LAN or Internet multiplayer treasure hunting game. Collect as much treasure as you can whilst fending off your foes! (Click image for video)  
+[![Desert Island Duel](http://djfallen.com/images/xy/did_wiki.png)](https://www.youtube.com/watch?v=oxdm11Ylu7s)
+
+[Source](https://github.com/fallahn/osgc/tree/master/did), [Binaries](https://fallahn.itch.io/osgc-open-source-game-collection)
+
 #### Drone Drop
 An 8-bit Amstrad CPC inspired action game, built as an [OSGC](https://github.com/fallahn/osgc) plugin (see below)  
 [![Drone Drop](http://djfallen.com/images/xy/dd_wiki.png)](https://www.youtube.com/watch?v=JpYJ7ScvL4A)  
@@ -15,7 +21,7 @@ A series of prototypes and mini games in a plugin format written for a game brow
 
 #### Mow Problem
 Modern remake of Robo Mower (below). Use block style programming to guide your lawn mower around
-a variety of intricate gardens
+a variety of intricate gardens  
 [![YouTube video](http://djfallen.com/images/xy/mow_wiki.jpg)](https://youtu.be/CbpOH8lIGC0)
 
 [Steam Store Page](https://store.steampowered.com/app/1037140/Mow_Problem/)
