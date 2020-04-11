@@ -28,7 +28,7 @@ a variety of intricate gardens
 
 ##### Castle Clamber
 Retro styled arcade game with online and local multiplayer  
-[![YouTube video](http://djfallen.com/images/xy/clamber_wiki.png)](https://youtu.be/550HhToTQ1s)
+[![YouTube video](http://djfallen.com/images/xy/clamber_wiki.png)](https://www.youtube.com/watch?v=xT01pMm25SM)
 
 [Steam Store Page](https://store.steampowered.com/app/770050/Castle_Clamber/)
 
