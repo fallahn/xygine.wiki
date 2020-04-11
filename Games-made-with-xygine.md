@@ -5,7 +5,7 @@ Here are a few examples of games I've made while developing xygine
 4 Player LAN or Internet multiplayer treasure hunting game. Collect as much treasure as you can whilst fending off your foes! (Click image for video)  
 [![Desert Island Duel](http://djfallen.com/images/xy/did_wiki.png)](https://www.youtube.com/watch?v=oxdm11Ylu7s)
 
-[Source](https://github.com/fallahn/osgc/tree/master/did), [Binaries](https://fallahn.itch.io/osgc-open-source-game-collection)
+[Source](https://github.com/fallahn/osgc/tree/master/did), [Binaries](https://fallahn.itch.io/did)
 
 #### Drone Drop
 An 8-bit Amstrad CPC inspired action game, built as an [OSGC](https://github.com/fallahn/osgc) plugin (see below)  
